@@ -1,6 +1,6 @@
 import 'dotenv/config'; // apply env vars
 import express from 'express';
-import CharactersRouter from './characters/charcters.routes';
+import UserRouter from './users/users.routes';
 
 //config
 //process.env.PORT --> the live server port
@@ -13,7 +13,7 @@ const server = express();
 server.use(express.json());
 
 //using routes
-server.use('/api/characters', CharactersRouter);
+server.use('/api/Users', UserRouter);
 
 //run the server
 server.listen(PORT, () => console.log(`[Server] http://localhost:${PORT}`));
