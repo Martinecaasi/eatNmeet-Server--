@@ -1,6 +1,7 @@
-import 'dotenv/config'; // apply env vars
-import express from 'express';
+import express,{Request,Response}from 'express';
+import 'dotenv/config';
 import UserRouter from './users/users.routes';
+
 
 //config
 //process.env.PORT --> the live server port
@@ -17,3 +18,7 @@ server.use('/api/Users', UserRouter);
 
 //run the server
 server.listen(PORT, () => console.log(`[Server] http://localhost:${PORT}`));
+
+
+//username- eatnmeet password-eatnmeet12!
+// connection string - mongodb+srv://eatnmeet:eatnmeet12!@eatnmeet.70vcgiq.mongodb.net/?retryWrites=true&w=majority&appName=eatnmeet
