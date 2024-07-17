@@ -1,0 +1,26 @@
+import{MongoClient,ObjectId}from 'mongodb';
+
+export class UsersDB{
+         connection_string: string;
+          db_name:string;
+          client:MongoClient;
+          collection= "eatnmeet-Users";
+
+          constructor(){
+                    this.connection_string=process.env.CONNECTION_STRING as string;
+                    this.db_name=process.env.DB_NAME as string;
+                    this.client=new MongoClient(this.connection_string);
+          }
+
+          async findAll(quary={},project={}){
+                    try{
+                        await this.client.connect();
+                        return await this.client.db(this.db_name).collection(this.collection).find().toArray();      
+                    }catch(error){
+                         throw error;     
+                    }
+                    finally{
+                          this.client.close();
+                    }
+          }
+}

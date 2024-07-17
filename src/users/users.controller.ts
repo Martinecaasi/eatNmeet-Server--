@@ -1,4 +1,5 @@
 import { Request,Response } from "express";
+import { User } from "./users.model";
 
 export function UserLogin(req:Request,res:Response)
 {
@@ -13,6 +14,15 @@ export function UserRegister(req:Request,res:Response)
 {
           try{
                     res.status(200).json({msg:"User Added!"});
+          }catch(error){
+                    res.status(500).json(error);
+          }
+}
+
+export function AddEventUser(req:Request,res:Response)
+{
+          try{
+                    res.status(200).json({msg:"Event Added!"})
           }catch(error){
                     res.status(500).json(error);
           }
@@ -32,4 +42,10 @@ export function UserDelete(req:Request,res:Response)
           }catch(error){
                     res.status(500).json(error);
           }
+}
+
+export async function getAllUsers(req:Request,res:Response) {
+          
+          let users:any= await User.getAllUsers();
+          res.status(200).json(users);
 }

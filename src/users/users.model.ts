@@ -1,24 +1,35 @@
 import { ObjectId } from "mongodb";
+import { UsersDB } from "./users.db";
 
-export type User={
-       _id:ObjectId,
-       costumerNum:number,
-       user_id:number,
-       user_lstName:string,
-       user_firstName:string,
-       user_address:Address,
-       user_email:string,
-       user_password:string,
-       user_birthdate:Date,
-       user_image:string,
-       user_phoneNumber:string,
-       user_allergies?:string,
-       user_kosher:boolean,
-       user_reviews:String,
-       user_eventCounter:number,
-       user_cancellationCounter:number,
-       user_hostingCounter:number   
+export class User {
+
+     /*  private _id:ObjectId;
+       private costumerNum:number;
+       private user_id:number;
+       private user_lstName:string;
+       private user_firstName:string;
+       private user_address:Address;
+       private user_email:string;
+       private user_password:string;
+       private user_birthdate:Date;
+       private user_image:string;
+       private user_phoneNumber:string;
+       private user_allergies:string;
+       private user_kosher:boolean;
+       private user_reviews:String;
+       private user_eventCounter:number;
+       private user_cancellationCounter:number;
+       private user_hostingCounter:number;
+       
+       
+       constructor(){}*/
+
+       static async getAllUsers(): Promise<any>{
+          return new UsersDB().findAll();
 }
+
+}
+
 
 export type Address={
           city:string,
