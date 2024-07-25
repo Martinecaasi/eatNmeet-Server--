@@ -12,10 +12,10 @@ export class UsersDB{
                     this.client=new MongoClient(this.connection_string);
           }
 
-          async findAll(quary={},project={}){
+          async findAll(query={},projection={}){
                     try{
                         await this.client.connect();
-                        return await this.client.db(this.db_name).collection(this.collection).find().toArray();      
+                        return await this.client.db(this.db_name).collection(this.collection).find(query,{projection}).toArray();      
                     }catch(error){
                          throw error;     
                     }

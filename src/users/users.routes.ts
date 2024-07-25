@@ -3,7 +3,7 @@ import { AddEventUser, EditUser, getAllUsers, UserDelete, UserLogin, UserRegiste
 
 const UserRouter=Router();
 
-UserRouter.get('/getAll ',getAllUsers);
+UserRouter.get('/getAll',getAllUsers);
 UserRouter.post('/Login',UserLogin);
 UserRouter.post('/Register',UserRegister);
 UserRouter.put('/AddEvent',AddEventUser);

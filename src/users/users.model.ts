@@ -21,7 +21,6 @@ export class User {
        private user_cancellationCounter:number;
        private user_hostingCounter:number;
        
-       
        constructor(){}*/
 
        static async getAllUsers(): Promise<any>{
@@ -29,7 +28,6 @@ export class User {
 }
 
 }
-
 
 export type Address={
           city:string,

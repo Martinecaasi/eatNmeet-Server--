@@ -45,7 +45,11 @@ export function UserDelete(req:Request,res:Response)
 }
 
 export async function getAllUsers(req:Request,res:Response) {
+          try{
+                    let users:any= await User.getAllUsers();
+                    res.status(200).json(users);
           
-          let users:any= await User.getAllUsers();
-          res.status(200).json(users);
+          }catch(error){
+                    res.status(500).json(error);
+          }
 }
