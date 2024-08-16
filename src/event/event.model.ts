@@ -15,7 +15,7 @@ export class Event {
        
        constructor(){}
 
-       static async getAllUsers(): Promise<any>{
+       static async getAllEvents(): Promise<any>{
           return new EventDB().findAll();
 }
 

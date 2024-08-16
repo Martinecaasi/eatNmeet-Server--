@@ -10,6 +10,4 @@ UserRouter.put('/AddEvent',AddEventUser);
 UserRouter.put('/EditUser',EditUser);
 UserRouter.delete('/Delete',UserDelete);
 
-
-
 export default UserRouter;
