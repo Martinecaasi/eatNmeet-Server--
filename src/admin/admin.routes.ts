@@ -13,4 +13,4 @@ AdminRouter.put('/AddUser',addUserAdmin);
 AdminRouter.put('/EditUserAdmin',EditUserAdmin);
 AdminRouter.delete('/DeleteUserAdmin',DeleteUserAdmin);
 
-export default AdminRouter;
+export default AdminRouter
