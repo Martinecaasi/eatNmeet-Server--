@@ -3,8 +3,8 @@ import { EditEvent, getAllEvents, DeleteEvent, AddNewEvent, findEvent } from "./
 
 const EventRouter=Router();
 
-EventRouter.put('/FindEvent',findEvent);
-EventRouter.put('/AddEvent',AddNewEvent);
+EventRouter.post('/FindEvent',findEvent);
+EventRouter.post('/AddEvent',AddNewEvent);
 EventRouter.put('/EditEvent',EditEvent);
 EventRouter.delete('/Delete',DeleteEvent);
 EventRouter.get('/getAll',getAllEvents);
