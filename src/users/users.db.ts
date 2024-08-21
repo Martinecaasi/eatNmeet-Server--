@@ -4,7 +4,7 @@ export class UsersDB{
          connection_string: string;
           db_name:string;
           client:MongoClient;
-          collection= "eatnmeet-users";
+          collection= "users";
 
           constructor(){
                     this.connection_string=process.env.CONNECTION_STRING as string;

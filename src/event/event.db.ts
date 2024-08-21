@@ -4,7 +4,7 @@ export class EventDB{
          connection_string: string;
           db_name:string;
           client:MongoClient;
-          collection= "eatnmeet-events";
+          collection= "events";
 
           constructor(){
                     this.connection_string=process.env.CONNECTION_STRING as string;

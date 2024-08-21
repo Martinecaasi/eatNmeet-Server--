@@ -1,6 +1,8 @@
 import express,{Request,Response}from 'express';
 import 'dotenv/config';
 import UserRouter from './users/users.routes';
+import AdminRouter from './admin/admin.routes';
+import EventRouter from './event/event.routes';
 
 
 //config
@@ -15,6 +17,8 @@ server.use(express.json());
 
 //using routes
 server.use('/api/Users', UserRouter);
+server.use('/api/AdminRouter',AdminRouter);
+server.use('/api/Events',EventRouter)
 
 //run the server
 server.listen(PORT, () => console.log(`[Server] http://localhost:${PORT}`));
