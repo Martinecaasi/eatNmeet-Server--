@@ -1,26 +1,84 @@
 import{MongoClient,ObjectId}from 'mongodb';
+import { User } from './users.type';
 
-export class UsersDB{
-         connection_string: string;
-          db_name:string;
-          client:MongoClient;
-          collection= "users";
+export const UsersDB={
+         connection_string: process.env.CONNECTION_STRING as string,
+          db_name:process.env.DB_NAME,
+          client:MongoClient,
+          collection: "users",
 
           constructor(){
                     this.connection_string=process.env.CONNECTION_STRING as string;
                     this.db_name=process.env.DB_NAME as string;
-                    this.client=new MongoClient(this.connection_string);
+                  //  this.client=new MongoClient(this.connection_string);
           }
+}
 
-          async findAll(query={},projection={}){
-                    try{
-                        await this.client.connect();
-                        return await this.client.db(this.db_name).collection(this.collection).find(query,{projection}).toArray();      
-                    }catch(error){
-                         throw error;     
-                    }
-                    finally{
-                          this.client.close();
-                    }
-          }
+export async function findUsers(query={},projection={}){
+
+    let mongo= new MongoClient(UsersDB.connection_string);
+    try{
+        await mongo.connect();
+
+        let users= await mongo.db(UsersDB.db_name).collection(UsersDB.collection).find(query,{projection}).toArray();
+        return users;
+    }catch(error){
+        throw error;
+    }finally{
+        mongo.close();
+    }
+}
+
+export async function checkIfDocumnetExists(query={}){
+
+    let mongo= new MongoClient(UsersDB.connection_string);
+    try{
+        await mongo.connect();
+       return await mongo.db(UsersDB.db_name).collection(UsersDB.collection).countDocuments(query);
+    }catch(error){
+        throw error;
+    }finally{
+        mongo.close();
+    }
+}
+
+export async function insertUser(user:User){
+    let mongo= new MongoClient(UsersDB.connection_string);
+    try{
+        await mongo.connect();
+        await mongo.db(UsersDB.db_name).collection(UsersDB.collection).insertOne(user);
+    }catch(error){
+        throw error;
+    }finally{
+        mongo.close();
+    }
+}
+
+export async function updateDoc(user:User){
+    let mongo= new MongoClient(UsersDB.connection_string);
+    try{
+        await mongo.connect();
+        return await mongo.db(UsersDB.db_name).collection(UsersDB.collection).updateOne(
+            {_id:user._id},
+            {$set:user}
+        );
+    }catch(error){
+        throw error;
+    }finally{
+        mongo.close();
+    }
+}
+
+export async function deleteUser(id:string){
+    let mongo= new MongoClient(UsersDB.connection_string);
+    try{
+        await mongo.connect();
+        return await mongo.db(UsersDB.db_name).collection(UsersDB.collection).deleteOne(
+            {_id:new ObjectId(id)}
+        );
+    }catch(error){
+        throw error;
+    }finally{
+        mongo.close();
+    }
 }

@@ -1,19 +1,82 @@
 import { Request,Response } from "express";
-import { User } from "./users.model";
+import { User } from "./users.type";
+import { getAllUsers, removeUser, updateUser } from "./users.model";
+import { insertUser,user } from "./users.db";
+import { EncryptPassword } from "../utils/utils";
 
-export function UserLogin(req:Request,res:Response)
-{
+
+export async function getAll(req:Request,res:Response) {
           try{
-                    res.status(200).json({msg:"User Found!"});
+                  let users= await getAllUsers();
+                  if(users?.length==0)
+                     res.status(200).json({msg:"No Users Found!",users});       
+                  else
+                    res.status(200).json({users});
+          
           }catch(error){
                     res.status(500).json(error);
           }
 }
 
-export function UserRegister(req:Request,res:Response)
-{
+export async function getUserById(req:Request,res:Response) {
+
+          let{_id}=req.params;
+          
+          if(!_id|| _id.length<24)
+                    return res.status(400).json({msg:"Wrong Id"});
           try{
-                    res.status(200).json({msg:"User Added!"});
+                    let user= await getAllUsers(_id);
+                    if(!user)
+                    res.status(400).json({msg:"User Not Found!"});
+                    else
+                    res.status(200).json({user});
+          }catch(error){
+                    res.status(500).json(error);
+          }
+          
+}
+export async function UserLogin(req:Request,res:Response)
+{
+          let{user_email,user_password}=req.body;
+          if(!user_email || !user_password)
+                    return res.status(400).json({msg:"Invalid email or password"});
+          try{
+                    let user=await UserLogin(user_email,user_password);
+                    if(!user)
+                              res.status(200).json({msg:"User Not Found!"});
+                    else
+                              res.status(200).json({msg:"User Found!",user});
+          }catch(error){
+                    res.status(500).json(error);
+          }
+}
+
+export async function UserRegister(req:Request,res:Response){
+          let{user_id,user_lstName,user_firstName,user_email,user_password,user_birthdate,user_image,user_phoneNumber,user_allergies,user_kosher}=req.body;
+          if(!user_id || !user_lstName || !user_firstName || !user_email || !user_password || !user_birthdate || !user_image || !user_phoneNumber || !user_allergies || !user_kosher)
+                    return res.status(400).json({msg:"Missing Data"});
+          try{
+                    user_password=EncryptPassword(user_password);
+                    let user:User={
+                              user_id, user_lstName, user_firstName, user_email, user_password, user_birthdate, user_image, user_phoneNumber, user_allergies, user_kosher,
+                              costumerNum: 0,
+                              user_address: {
+                                        city: "",
+                                        street_Name: "",
+                                        street_Num: 0,
+                                        appartment_Num: 0,
+                                        appartment_Floor: 0
+                              }
+                    }
+                    let result= await insertUser(user);
+
+                    if(!result)       
+                              res.status(400).json({msg:"Registartion Failed!"});
+                    else{
+                              user._id=result.insertedId;
+                              res.status(200).json({user});
+                    }
+                    
           }catch(error){
                     res.status(500).json(error);
           }
@@ -27,29 +90,43 @@ export function AddEventUser(req:Request,res:Response)
                     res.status(500).json(error);
           }
 }
-export function EditUser(req:Request,res:Response)
-{
+export async function EditUser(req:Request,res:Response){
+          let{_id}=req.params;
+          let{user_id,user_lstName,user_firstName,user_email,user_password,user_birthdate,user_image,user_phoneNumber,user_allergies,user_kosher}=req.body;
+          if(!_id|| _id.length<24)
+                    return res.status(400).json({msg:"Wrong Id"});
+          if(!user_id || !user_lstName || !user_firstName || !user_email || !user_password || !user_birthdate || !user_image || !user_phoneNumber || !user_allergies || !user_kosher)
+                    return res.status(400).json({msg:"Missing Data"});
           try{
-                    res.status(200).json({msg:"User Edited!"});
+                    let result=await updateUser(_id,user_id,user_lstName,user_firstName,user_email,user_password,user_birthdate,user_image,user_phoneNumber,user_allergies,user_kosher);
+                    res.status(200).json({result});
           }catch(error){
                     res.status(500).json(error);
           }
 }
-export function UserDelete(req:Request,res:Response)
-{
+export async function PhysicallyDeleteUser(req:Request,res:Response){
+          let{_id}=req.params;
+          if(!_id|| _id.length<24)
+                    return res.status(400).json({msg:"Wrong Id"});
           try{
-                    res.status(200).json({msg:"User Deleted!"});
+                    let result= await removeUser(_id);
+                    res.status(201).json({result});
           }catch(error){
                     res.status(500).json(error);
           }
 }
 
-export async function getAllUsers(req:Request,res:Response) {
+export async function LogiclyDeleteUser(req:Request,res:Response){
+          let{_id}=req.params;
+          if(!_id|| _id.length<24)
+                    return res.status(400).json({msg:"Wrong Id"});
           try{
-                    let users:any= await User.getAllUsers();
-                    res.status(200).json(users);
-          
+                    let result= await removeUser(_id);
+                    res.status(201).json({result});
           }catch(error){
                     res.status(500).json(error);
           }
 }
+
+export { getAllUsers };
+
