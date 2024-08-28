@@ -1,40 +1,51 @@
 import { ObjectId } from "mongodb";
-import { UsersDB } from "../users/users.db";
-import { EventDB } from "../event/event.db";
-
-export class Admin{
-    
-     /*  private _id:ObjectId;
-       private costumerNum:number;
-       private user_id:number;
-       private user_lstName:string;
-       private user_firstName:string;
-       private user_address:Address;
-       private user_email:string;
-       private user_password:string;
-       private user_birthdate:Date;
-       private user_image:string;
-       private user_phoneNumber:string;
-       private user_allergies:string;
-       private user_kosher:boolean;
-       private user_reviews:String;
-       private user_eventCounter:number;
-       private user_cancellationCounter:number;
-       private user_hostingCounter:number;
-       
-       constructor(){}*/
-
-    static async getAllUsers(): Promise<any>{
-    return new UsersDB().findAll();
+import { User } from "../users/users.type";
+import { Event } from "../event/event.types";
+import { getAllUsers, removeUser, updateUser,deActiveUser,registerUser,findUserById } from "../users/users.model";
+import { getAllEvents, getEventById, addEvent, updateEvent, deActiveEvent } from "../event/event.model";
+import { findUsersAdmin } from "./admin.db";
+export async function AdminLogin(email:string,password:string){
+    try{
+        let query={Admin_email:email,Admin_password:password};
+        let admin= await findUsersAdmin(query);
+        return admin;
+    }catch(error){
+        throw error;
+    }
 }
-    static async getAllEvents(): Promise<any>{
-    return new EventDB().findAll();
+export async function getAllUsersAdmin(_id:string){
+    return await getAllUsers(_id);
 }
+export async function getAllEventsAdmin(_id:string){
+    return await getAllEvents(_id);
 }
-export type Address={
-    city:string,
-    street_Name:string,
-    street_Num:number,
-    appartment_Num:number,
-    appartment_Floor:number,  
+export async function registerUserAdmin(user:User){
+    return await registerUser(user);
+}
+export async function addEventAdmin(event:Event){
+    return await addEvent(event);
+}
+export async function removeUserByIdAdmin(_id:string){
+    return await removeUser(_id);
+}
+export async function deleteEventAdmin(_id:string){
+    return await deActiveEvent(_id);
+}
+export async function updateUserByIdAdmin(_id:string,user:User){
+    return await updateUser(_id,user);
+}
+export async function updateEventAdmin(_id:string,event:Event){
+    return await updateEvent(_id,event);
+}
+export async function deActiveUserByIdAdmin(_id:string){
+    return await deActiveUser(_id);
+}
+export async function deActivateEventAdmin(_id:string){
+    return await deActiveEvent(_id);
+}
+export async function findUserByIdAdmin(_id:string){  
+    return await findUserById(_id);
+}
+export async function getEventByIdAdmin(_id:string){
+    return await getEventById(_id);
 }

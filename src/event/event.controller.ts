@@ -17,7 +17,7 @@ export async function getAll(req:Request,res:Response) {
     }
 }
 
-export async function getUserById(req:Request,res:Response) {
+export async function getEventById(req:Request,res:Response) {
 
           let{_id}=req.params;
           

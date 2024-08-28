@@ -1,39 +1,57 @@
-import { MongoClient } from "mongodb";
-import { UsersDB } from "../users/users.db";
-import { EventDB } from "../event/event.db";
-export class AdminDB{
-          connection_string: string;
-          db_name:string;
-          client:MongoClient;
-          collection="admin";
-          collectionUsers="users";
-          collectionEvents="events";
+import { MongoClient, ObjectId } from "mongodb";
+import { deActivateUser,insertUser,deleteUser,updateDoc,checkIfDocumnetExists,findUsers} from "../users/users.db";
+import { User } from "../users/users.type";
+import { Event } from "../event/event.types";
+import { deleteEvent,deActivateEvent,updateDocEvent,findAllEvents,checkIfDocumnetExistsEvents,insertEvent } from "../event/event.db";
+
+export const AdminDB={
+    connection_string: process.env.CONNECTION_STRING as string,
+    db_name:process.env.DB_NAME,
+    client:MongoClient,
+    collection: "admin",
 
           constructor(){
                     this.connection_string=process.env.CONNCTION_STRING as string;
                     this.db_name=process.env.DB_NAME as string;
-                    this.client=new MongoClient(this.connection_string);
+                    // this.client=new MongoClient(this.connection_string);
           }
-          async findAllUsers(query={},projection={}){
-            try{
-                await this.client.connect();
-                return await this.client.db(this.db_name).collection(this.collectionUsers).find(query,{projection}).toArray();      
-            }catch(error){
-                 throw error;     
-            }
-            finally{
-                  this.client.close();
-            }
+    }
+export async function deActivateUserAdmin (_id:string){
+    deActivateUser(_id);
+}
+export async function deActivateEventAdmin (_id:string){
+    deActivateEvent(_id);
+}
+ export async function insertOneUser (user:User){
+    insertUser(user);
   }
-  async findAllEvents(query={},projection={}){
-    try{
-        await this.client.connect();
-        return await this.client.db(this.db_name).collection(this.collectionEvents).find(query,{projection}).toArray();      
-    }catch(error){
-         throw error;     
-    }
-    finally{
-          this.client.close();
-    }
+  export async function insertEventAdmin(event:Event){
+    insertEvent(event);
+  }
+ export async function deleteOneUser (UserName:string){
+    deleteUser(UserName);
+  }
+  export async function deleteEventAdmin (_id:string){
+    deleteEvent(_id);
+  }
+ export async function updateUserAdmin (user:User){
+    updateDoc(user);
+  }
+  export async function updateEventAdmin(event:Event){
+    updateDocEvent(event);
+  }
+ export async function checkIfUserExists(query={}){
+    checkIfDocumnetExists(query);
+  }
+  export async function checkIfDocumnetExistsEventsAdmin(query={}){
+      checkIfDocumnetExistsEvents(query);
+  }
+  export async function findUsersAdmin(query={},projection={}){
+    findUsers(query,projection);
 }
+export async function findAllEventsAdmin(query={},projection={}){
+    findAllEvents(query,projection);
 }
+  
+
+

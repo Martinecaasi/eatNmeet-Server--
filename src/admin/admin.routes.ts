@@ -1,17 +1,19 @@
 import { Router } from "express";
-import { getAllUsers } from "../users/users.controller";
-import { getAllEvents } from "../event/event.controller";
-import { AdminLogin, AddEvent, EditEvent, DeleteEvent, AddUser, EditUser, DeleteUser } from "./admin.controller";
+import { getAllEventsAdmin,getAllUsersAdmin,AdminLogin, AddNewEventAdmin, EditEventAdmin, LogiclyDeleteEventAdmin,PhysicallyDeleteEventAdmin, UserRegisterAdmin, EditUserAdmin, LogiclyDeleteUserAdmin,PhysicallyDeleteUserAdmin, getUserByIdAdmin, getEventByIdAdmin } from "./admin.controller";
 const AdminRouter=Router();
 
-AdminRouter.get('/getAllUsers',getAllUsers);
-AdminRouter.get('/getAllEvents',getAllEvents);
 AdminRouter.post('/LoginAdmin',AdminLogin);
-AdminRouter.put('/AddEvent',AddEvent);
-AdminRouter.post('/AddUser',AddUser);
-AdminRouter.put('EditEventAdmin',EditEvent);
-AdminRouter.post('/EditUserAdmin',EditUser);
-AdminRouter.delete('/DeleteEventAdmin',DeleteEvent);
-AdminRouter.delete('/DeleteUserAdmin',DeleteUser);
+AdminRouter.get('/getAllUsersAdmin',getAllUsersAdmin);
+AdminRouter.get('/getAllEventsAdmin',getAllEventsAdmin);
+AdminRouter.get('/getUserAdmin',getUserByIdAdmin);
+AdminRouter.get('/getEventAdmin',getEventByIdAdmin);
+AdminRouter.put('/AddEventAdmin',AddNewEventAdmin);
+AdminRouter.put('/AddUserAdmin',UserRegisterAdmin);
+AdminRouter.put('EditEventAdmin',EditEventAdmin);
+AdminRouter.put('/EditUserAdmin',EditUserAdmin);
+AdminRouter.delete('/PhysicallyDeleteEventAdmin', PhysicallyDeleteEventAdmin);
+AdminRouter.delete('/PhysicallyDeleteUserAdmin',PhysicallyDeleteUserAdmin);
+AdminRouter.delete('/LogicDeleteEventAdmin',LogiclyDeleteEventAdmin);
+AdminRouter.delete('/LogicDeleteUserAdmin',LogiclyDeleteUserAdmin);
 
 export default AdminRouter

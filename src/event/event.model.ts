@@ -68,5 +68,4 @@ export async function deleteEvent(_id:string) {
 
 
 
-export { Event };
 
