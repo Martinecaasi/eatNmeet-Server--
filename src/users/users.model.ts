@@ -1,5 +1,5 @@
 import { ObjectId } from "mongodb";
-import { checkIfDocumnetExists, deleteUser, findUsers, insertUser, updateDoc, UsersDB } from "./users.db";
+import { checkIfDocumnetExists, deActivateUser, deleteUser, findUsers, insertUser, updateDoc, UsersDB } from "./users.db";
 import { Address, User } from "./users.type";
 import { EncryptPassword } from "../utils/utils";
 
@@ -57,6 +57,15 @@ export async function updateUser(_id:string,user_id:number,user_lstName:string,u
   }catch(error){
     throw error;
   }
+}
+
+export async function deActiveUser(id:string) {
+  try{
+    return await deActivateUser(id);
+  }catch(error){
+    throw error;
+  }
+  
 }
  
 export async function removeUser(_id:string){

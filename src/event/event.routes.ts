@@ -1,12 +1,15 @@
 import { Router } from "express";
-import { EditEvent, getAllEvents, DeleteEvent, AddNewEvent, findEvent } from "./event.controller";
+import { getAllEvents, getEventById } from "./event.model";
+import { AddNewEvent, EditEvent, LogiclyDeleteEvent } from "./event.controller";
 
 const EventRouter=Router();
 
-EventRouter.post('/FindEvent',findEvent);
+EventRouter.post('/FindEvent',getAllEvents);
+EventRouter.get('/:_id',getEventById);
 EventRouter.post('/AddEvent',AddNewEvent);
-EventRouter.put('/EditEvent',EditEvent);
-EventRouter.delete('/Delete',DeleteEvent);
-EventRouter.get('/getAll',getAllEvents);
+EventRouter.put('/EditEvent/:_id',EditEvent);
+EventRouter.delete('/Logic/delete/:_id',LogiclyDeleteEvent);
+EventRouter.delete('/Physic/delete/:_id',LogiclyDeleteEvent);
+
 
 export default EventRouter;

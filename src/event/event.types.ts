@@ -1,5 +1,7 @@
+import { ObjectId } from "mongodb"
 
 export type Event = {
+          _id?: ObjectId,
           event_hostLName: string,
           event_hostFName: string,
           event_date: Date,
@@ -11,9 +13,9 @@ export type Event = {
           event_warning?: string,
       }
       export type Address={
-          city:string,
-          street_Name:string,
-          street_Num:number | string,
-          appartment_Num:number | string,
-          appartment_Floor:number | string,  
-      }
+        city:string,
+        street_Name:string,
+        street_Num:number,
+        appartment_Num:number,
+        appartment_Floor:number,  
+}

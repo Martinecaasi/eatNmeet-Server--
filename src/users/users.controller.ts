@@ -1,7 +1,7 @@
 import { Request,Response } from "express";
 import { User } from "./users.type";
 import { getAllUsers, removeUser, updateUser } from "./users.model";
-import { insertUser,user } from "./users.db";
+import { insertUser } from "./users.db";
 import { EncryptPassword } from "../utils/utils";
 
 
@@ -82,14 +82,6 @@ export async function UserRegister(req:Request,res:Response){
           }
 }
 
-export function AddEventUser(req:Request,res:Response)
-{
-          try{
-                    res.status(200).json({msg:"Event Added!"})
-          }catch(error){
-                    res.status(500).json(error);
-          }
-}
 export async function EditUser(req:Request,res:Response){
           let{_id}=req.params;
           let{user_id,user_lstName,user_firstName,user_email,user_password,user_birthdate,user_image,user_phoneNumber,user_allergies,user_kosher}=req.body;

@@ -69,6 +69,21 @@ export async function updateDoc(user:User){
     }
 }
 
+export async function deActivateUser(id:string){
+    let mongo= new MongoClient(UsersDB.connection_string);
+    try{
+        await mongo.connect();
+        return await mongo.db(UsersDB.db_name).collection(UsersDB.collection).updateOne(
+            {_id:new ObjectId(id)},
+            {$set:{user_active:false}}
+        );
+    }catch(error){
+        throw error;
+    }finally{
+        mongo.close();
+    }
+}
+
 export async function deleteUser(id:string){
     let mongo= new MongoClient(UsersDB.connection_string);
     try{
