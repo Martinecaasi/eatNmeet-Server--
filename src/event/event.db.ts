@@ -55,7 +55,7 @@ export async function updateDocEvent(event:Event){
     try{
         await mongo.connect();
         return await mongo.db(EventDB.db_name).collection(EventDB.collection).updateOne(
-            {_id:event._id},
+            {_id:event},
             {$set:event}
         );
     }catch(error){

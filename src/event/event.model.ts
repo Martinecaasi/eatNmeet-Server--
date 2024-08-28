@@ -1,6 +1,6 @@
 import { ObjectId } from "mongodb";
-import { checkIfDocumnetExistsEvents, findAllEvents, insertEvent, updateDocEvent } from "./event.db";
-import { Address, Event} from "./event.types";
+import { checkIfDocumnetExistsEvents, deActivateEvent, findAllEvents, insertEvent, updateDocEvent } from "./event.db";
+import { Event} from './event.types';
 
 export async function getAllEvents(_id:string) {
     let query={
