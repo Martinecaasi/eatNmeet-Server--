@@ -1,7 +1,7 @@
 import { MongoClient, ObjectId } from "mongodb";
 import { deActivateUser,insertUser,deleteUser,updateDoc,checkIfDocumnetExists,findUsers} from "../users/users.db";
 import { User } from "../users/users.type";
-import { Event } from "../event/event.types";
+import { Eventim } from "../event/event.types";
 import { deleteEvent,deActivateEvent,updateDocEvent,findAllEvents,checkIfDocumnetExistsEvents,insertEvent } from "../event/event.db";
 
 export const AdminDB={
@@ -25,7 +25,7 @@ export async function deActivateEventAdmin (_id:string){
  export async function insertOneUser (user:User){
     insertUser(user);
   }
-  export async function insertEventAdmin(event:Event){
+  export async function insertEventAdmin(event:Eventim){
     insertEvent(event);
   }
  export async function deleteOneUser (UserName:string){
@@ -37,7 +37,7 @@ export async function deActivateEventAdmin (_id:string){
  export async function updateUserAdmin (user:User){
     updateDoc(user);
   }
-  export async function updateEventAdmin(event:Event){
+  export async function updateEventAdmin(event:Eventim){
     updateDocEvent(event);
   }
  export async function checkIfUserExists(query={}){

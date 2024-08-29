@@ -19,12 +19,12 @@ export async function getAll(req:Request,res:Response) {
 
 export async function getEventById(req:Request,res:Response) {
 
-          let{_id}=req.params;
+          let{id}=req.params;
           
-          if(!_id|| _id.length<24)
+          if(!id|| id.length<24)
                     return res.status(400).json({msg:"Wrong Id"});
           try{
-                    let event= await findEventById(_id);
+                    let event= await findEventById(id);
                     if(!event)
                     res.status(400).json({msg:"Event Not Found!"});
                     else
