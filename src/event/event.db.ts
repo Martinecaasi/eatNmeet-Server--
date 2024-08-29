@@ -1,4 +1,5 @@
 import{MongoClient,ObjectId}from 'mongodb';
+import { Eventim } from './event.types';
 
 const EventDB={
          connection_string: process.env.CONNECTION_STRING as string,
@@ -38,7 +39,7 @@ export async function checkIfDocumnetExistsEvents(query={}){
     }
 }
 
-export async function insertEvent(event:Event){
+export async function insertEvent(event:Eventim):Promise<any>{
     let mongo= new MongoClient(EventDB.connection_string);
     try{
         await mongo.connect();
@@ -50,7 +51,7 @@ export async function insertEvent(event:Event){
     }
 }
 
-export async function updateDocEvent(event:Event){
+export async function updateDocEvent(event:Eventim){
     let mongo= new MongoClient(EventDB.connection_string);
     try{
         await mongo.connect();

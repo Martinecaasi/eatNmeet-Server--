@@ -1,6 +1,6 @@
 import { Request,Response } from "express";
 import { User } from "./users.type";
-import { getAllUsers, removeUser, updateUser } from "./users.model";
+import { findUserById, getAllUsers, removeUser, updateUser } from "./users.model";
 import { insertUser } from "./users.db";
 import { EncryptPassword } from "../utils/utils";
 
@@ -25,7 +25,7 @@ export async function getUserById(req:Request,res:Response) {
           if(!_id|| _id.length<24)
                     return res.status(400).json({msg:"Wrong Id"});
           try{
-                    let user= await getAllUsers(_id);
+                    let user= await findUserById(_id);
                     if(!user)
                     res.status(400).json({msg:"User Not Found!"});
                     else
@@ -84,13 +84,13 @@ export async function UserRegister(req:Request,res:Response){
 
 export async function EditUser(req:Request,res:Response){
           let{_id}=req.params;
-          let{user_id,user_lstName,user_firstName,user_email,user_password,user_birthdate,user_image,user_phoneNumber,user_allergies,user_kosher}=req.body;
+          let{user_id,user_lstName,user_firstName,user_address,user_email,user_password,user_birthdate,user_image,user_phoneNumber,user_allergies,user_kosher}=req.body;
           if(!_id|| _id.length<24)
                     return res.status(400).json({msg:"Wrong Id"});
           if(!user_id || !user_lstName || !user_firstName || !user_email || !user_password || !user_birthdate || !user_image || !user_phoneNumber || !user_allergies || !user_kosher)
                     return res.status(400).json({msg:"Missing Data"});
           try{
-                    let result=await updateUser(_id,user_id,user_lstName,user_firstName,user_email,user_password,user_birthdate,user_image,user_phoneNumber,user_allergies,user_kosher);
+                    let result=await updateUser(_id,user_id,user_lstName,user_firstName,user_address,user_email,user_password,user_birthdate,user_image,user_phoneNumber,user_allergies,user_kosher);
                     res.status(200).json({result});
           }catch(error){
                     res.status(500).json(error);

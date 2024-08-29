@@ -4,7 +4,7 @@ import { AddNewEvent, EditEvent, LogiclyDeleteEvent } from "./event.controller";
 
 const EventRouter=Router();
 
-EventRouter.post('/FindEvent',getAllEvents);
+EventRouter.post('/GetAllEvents',getAllEvents);
 EventRouter.get('/:_id',getEventById);
 EventRouter.post('/AddEvent',AddNewEvent);
 EventRouter.put('/EditEvent/:_id',EditEvent);

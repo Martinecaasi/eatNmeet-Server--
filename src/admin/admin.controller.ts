@@ -1,5 +1,5 @@
 import { Request,Response } from "express";
-import {Event} from "../event/event.types";
+import {Eventim} from "../event/event.types";
 import {User} from "../users/users.type";
 import {getEventById,getAll as getAllEvents,AddNewEvent,EditEvent, PhysicallyDeleteEvent, LogiclyDeleteEvent} from "../event/event.controller";
 import { EditUser, LogiclyDeleteUser, PhysicallyDeleteUser, UserRegister,getUserById,getAll as getAllUsers } from "../users/users.controller";

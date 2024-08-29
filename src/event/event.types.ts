@@ -1,6 +1,6 @@
 import { ObjectId } from "mongodb"
 
-export type Event = {
+export type Eventim = {
           _id?: ObjectId,
           event_hostLName: string,
           event_hostFName: string,

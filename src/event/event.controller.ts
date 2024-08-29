@@ -1,7 +1,7 @@
 import { Request,Response } from "express";
-import { deleteEvent, getAllEvents, updateEvent } from "./event.model";
+import { deleteEvent, findEventById, getAllEvents, updateEvent } from "./event.model";
 import { insertEvent } from "./event.db";
-import { Event } from "./event.types";
+import { Eventim } from "./event.types";
 
 export async function getAll(req:Request,res:Response) {
     
@@ -24,7 +24,7 @@ export async function getEventById(req:Request,res:Response) {
           if(!_id|| _id.length<24)
                     return res.status(400).json({msg:"Wrong Id"});
           try{
-                    let event= await getAllEvents(_id);
+                    let event= await findEventById(_id);
                     if(!event)
                     res.status(400).json({msg:"Event Not Found!"});
                     else
@@ -39,7 +39,7 @@ export async function AddNewEvent(req:Request,res:Response){
     if(!event_hostLName || !event_hostFName || !event_date || !event_time || !event_kosher || !event_foodType || !event_location || !event_price || !event_warning)
           return res.status(400).json({msg:"Missing Data"});
     try{
-          let event:Event={
+          let event:Eventim={
             event_hostLName, event_hostFName, event_date, event_time, event_kosher, event_foodType, event_location, event_price, event_warning
           }
           let result= await insertEvent(event);
@@ -57,13 +57,13 @@ export async function AddNewEvent(req:Request,res:Response){
 }
 export async function EditEvent(req:Request,res:Response){
     let{_id}=req.params;    
-    let{event_name,event_description,event_startDate,event_endDate,event_image}=req.body;
+    let{event_hostLName,event_hostFName,event_date,event_time,event_kosher,event_foodType,event_location,event_price,event_warning}=req.body;
     if(!_id|| _id.length<24)
         return res.status(400).json({msg:"Wrong Id"});
-    if(!event_name || !event_description || !event_startDate || !event_endDate || !event_image)
+    if(!event_hostLName || !event_hostFName || !event_date || !event_time || !event_kosher || !event_foodType || !event_location || !event_price || !event_warning)
         return res.status(400).json({msg:"Missing Data"});
     try{
-          let result= await updateEvent(_id,event_name,event_description,event_startDate,event_endDate,event_image);
+          let result= await updateEvent(_id,event_hostLName,event_hostFName,event_date,event_time,event_kosher,event_foodType,event_location,event_price,event_warning);
           res.status(200).json({result});
     }catch(error){
           res.status(500).json(error);

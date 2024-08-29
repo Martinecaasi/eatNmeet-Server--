@@ -14,7 +14,7 @@ export const UsersDB={
           }
 }
 
-export async function findUsers(query={},projection={}){
+export async function findUsers(query={},projection={}):Promise<any> {
 
     let mongo= new MongoClient(UsersDB.connection_string);
     try{
@@ -42,7 +42,7 @@ export async function checkIfDocumnetExists(query={}){
     }
 }
 
-export async function insertUser(user:User){
+export async function insertUser(user:User):Promise<any>{
     let mongo= new MongoClient(UsersDB.connection_string);
     try{
         await mongo.connect();

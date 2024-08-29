@@ -3,7 +3,7 @@ import { checkIfDocumnetExists, deActivateUser, deleteUser, findUsers, insertUse
 import { Address, User } from "./users.type";
 import { EncryptPassword } from "../utils/utils";
 
-export async function getAllUsers(_id: string) {
+export async function getAllUsers():Promise<any> {
   let query = {
       $or: [
           { isActive: { $exists: false } },
@@ -41,7 +41,7 @@ export async function registerUser(user:User){
       console.log('userEx',userEx);
       throw new Error("User Already Exists!");
     }
-    EncryptPassword(user.user_password);
+    user.user_password=EncryptPassword(user.user_password);
     return await insertUser(user);
   }catch(error){
     throw error;
