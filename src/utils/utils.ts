@@ -1,4 +1,4 @@
-import { compareSync, hashSync, genSaltSync } from 'bcryptjs';
+import { compareSync, hashSync, genSaltSync } from 'bcrypt';
 
 export function EncryptPassword(password:string){
           let salt=genSaltSync(10);
