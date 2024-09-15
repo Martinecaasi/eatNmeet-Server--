@@ -1,5 +1,5 @@
 import { Request,Response } from "express";
-import { deleteEvent, findEventById, getAllEvents, updateEvent } from "./event.model";
+import { deleteEvent, findEventById, getAllEvents, updateEvent ,SearchEventByFilter} from "./event.model";
 import { insertEvent } from "./event.db";
 import { Eventim } from "./event.types";
 
@@ -16,6 +16,36 @@ export async function getAll(req:Request,res:Response) {
               res.status(500).json(error);
     }
 }
+
+export async function SearchEvent(req:Request,res:Response) {
+      try{
+            let events=await SearchEventByFilter(req.body);
+            if(events?.length==0)
+                  res.status(200).json({msg:"No Events Found That Match Your Search",events});
+               else  
+                 res.status(200).json(events);
+      }catch(error){
+            res.status(500).json(error);
+      }      
+}
+// האירועים שמתקיימים בשבועיים הקרובים
+// export async function getEventsForNextWeek(req: Request, res: Response) {
+//       const today = new Date(); // תאריך נוכחי
+//       const nextWeek = new Date();
+//       nextWeek.setDate(today.getDate() + 14); 
+    
+//       try {
+//         const events = await findAllEvents({
+//           event_date: {
+//             $gte: today,  
+//             $lte: nextWeek, 
+//           },
+//         });
+//         res.status(200).json(events); 
+//       } catch (error) {
+//         res.status(500).json({ msg: 'Error fetching events for next week', error });
+//       }
+//     }
 
 export async function getEventById(req:Request,res:Response) {
 
