@@ -108,7 +108,7 @@ export async function AddParticipant(_id:string,event_Participant:User) {
     }
 }
 
-export async function updateEvent(_id:string,event_hostLName: string,event_hostFName: string,event_date: Date,event_time: string,event_kosher: boolean,event_foodType: string,event_location:Address,event_price: number | string,event_Participants:User[],maxParticipants:number,event_warning?: string) {
+export async function updateEvent(_id:string,event_hostLName: string,event_hostFName: string,event_date: Date,event_time: string,event_kosher: boolean,event_foodType: string,event_location:Address,event_price: number ,event_Participants:User[],maxParticipants:number,event_warning?: string) {
     try{
         let event:Eventim={
             _id:new ObjectId(_id), event_hostLName, event_hostFName, event_date, event_time, event_kosher, event_foodType, event_location, event_price, event_warning, event_Participants, maxParticipants
