@@ -1,6 +1,8 @@
 import { ObjectId } from "mongodb"
+import { User } from "../users/users.type"
 
 export type Eventim = {
+          maxParticipants:number,
           _id?: ObjectId,
           event_hostLName: string,
           event_hostFName: string,
@@ -11,6 +13,7 @@ export type Eventim = {
           event_location: Address,
           event_price: number | string,
           event_warning?: string,
+          event_Participants:User[]
       }
       export type Address={
         city:string,

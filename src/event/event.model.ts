@@ -1,6 +1,61 @@
 import { ObjectId } from "mongodb";
 import { checkIfDocumnetExistsEvents, deActivateEvent, findAllEvents, insertEvent, updateDocEvent } from "./event.db";
 import { Address, Eventim} from './event.types';
+import { Document, WithId } from 'mongodb'; // ייבוא מסמכים
+import { User } from "../users/users.type";
+
+
+export async function SearchEventByFilter(filters:any):Promise<Eventim[]> {
+    let query:any={};
+    if (filters.event_date) {
+        query.event_date = {
+          $gte: filters.event_date.$gte,
+          $lte: filters.event_date.$lte
+        };
+    }
+    if (filters.event_kosher !== undefined) {
+        query.event_kosher = filters.event_kosher;
+    }
+    if (filters.event_foodType) {
+        query.event_foodType = filters.foodType;
+    }
+    if (filters.event_price) {
+        query.event_price = { $lte: parseFloat(filters.event_price) };
+    }
+    if(filters.event_time){
+        query.event_time = filters.event_time;
+    }
+    if(filters.event_location){
+        query.event_location = filters.event_location;
+    }
+    if(filters.event_warning){
+        query.event_warning = filters.event_warning;
+    }
+    try {
+        // חיפוש כל האירועים העונים לפילטרים
+        const events: WithId<Document>[] = await findAllEvents(query);
+
+        // מיפוי המסמכים למסמכי Eventim
+        const mappedEvents: Eventim[] = events.map(event => ({
+            maxParticipants: event.maxParticipants,
+            _id: event._id,
+            event_hostLName: event.event_hostLName,
+            event_hostFName: event.event_hostFName,
+            event_date: event.event_date,
+            event_time: event.event_time,
+            event_kosher: event.event_kosher,
+            event_foodType: event.event_foodType,
+            event_location: event.event_location,
+            event_price: event.event_price,
+            event_warning: event.event_warning,
+            event_Participants: event.event_Participants
+        }));
+
+        return mappedEvents;
+    } catch (error) {
+        throw new Error(`Error searching events: ${error}`);
+    }
+}
 
 export async function getAllEvents() {
     let query={
@@ -35,11 +90,28 @@ export async function addEvent(event:Eventim) {
         throw error;
     }
 }
+export async function AddParticipant(_id:string,event_Participant:User) {
+    try{
+        let query={_id:new ObjectId(_id)};
+        let events=await findAllEvents(query);
+        if(events.length<1){
+          throw new Error("event not fount!");
+        }
+        let event=events[0] as Eventim;
+        if(event.maxParticipants<=event.event_Participants.length){
+          throw new Error("event is full!");
+        }
+        event.event_Participants.push(event_Participant);
+        return await updateDocEvent(event);
+    }catch(error){
+        throw error;
+    }
+}
 
-export async function updateEvent(_id:string,event_hostLName: string,event_hostFName: string,event_date: Date,event_time: string,event_kosher: boolean,event_foodType: string,event_location:Address,event_price: number | string,event_warning?: string) {
+export async function updateEvent(_id:string,event_hostLName: string,event_hostFName: string,event_date: Date,event_time: string,event_kosher: boolean,event_foodType: string,event_location:Address,event_price: number | string,event_Participants:User[],maxParticipants:number,event_warning?: string) {
     try{
         let event:Eventim={
-            _id:new ObjectId(_id), event_hostLName, event_hostFName, event_date, event_time, event_kosher, event_foodType, event_location, event_price, event_warning
+            _id:new ObjectId(_id), event_hostLName, event_hostFName, event_date, event_time, event_kosher, event_foodType, event_location, event_price, event_warning, event_Participants, maxParticipants
         }
         return await updateDocEvent(event);
     }catch(error){
