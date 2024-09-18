@@ -33,8 +33,8 @@ export async function deleteEventAdmin(_id:string){
     return await deActiveEvent(_id);
 }
 export async function updateUserByIdAdmin(_id:string,user:User){
-    let{user_id,user_lstName,user_firstName,user_address,user_email,user_password,user_birthdate,user_image,user_phoneNumber,user_allergies,user_kosher}=user;
-    return await updateUser(_id,user_id,user_lstName,user_firstName,user_address,user_email,user_password,user_birthdate,user_image,user_phoneNumber,user_allergies,user_kosher);
+    let{user_id,user_lastName,user_firstName,user_address,user_email,user_password,user_birthdate,user_image,user_phoneNumber,user_allergies,user_kosher}=user;
+    return await updateUser(_id,user_id,user_lastName,user_firstName,user_address,user_email,user_password,user_birthdate,user_image,user_phoneNumber,user_allergies,user_kosher);
 }
 export async function updateEventAdmin(_id:string,event_hostLName: string,event_hostFName: string,event_date: Date,event_time: string,event_kosher: boolean,event_foodType: string,event_location:Address,event_price: number ,event_Participants:User[],maxParticipants:number,event_warning?: string) {
     try{

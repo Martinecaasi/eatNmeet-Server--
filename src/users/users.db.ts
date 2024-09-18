@@ -46,7 +46,7 @@ export async function insertUser(user:User):Promise<any>{
     let mongo= new MongoClient(UsersDB.connection_string);
     try{
         await mongo.connect();
-        await mongo.db(UsersDB.db_name).collection(UsersDB.collection).insertOne(user);
+       return await mongo.db(UsersDB.db_name).collection(UsersDB.collection).insertOne(user);
     }catch(error){
         throw error;
     }finally{
