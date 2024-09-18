@@ -3,6 +3,9 @@ import 'dotenv/config';
 import UserRouter from './users/users.routes';
 import AdminRouter from './admin/admin.routes';
 import EventRouter from './event/event.routes';
+import cors from 'cors';
+
+
 
 
 //config
@@ -14,6 +17,7 @@ const server = express();
 
 //config JSON support
 server.use(express.json());
+server.use(cors());
 
 //using routes
 server.use('/api/Users', UserRouter);
@@ -22,6 +26,8 @@ server.use('/api/Events',EventRouter)
 
 //run the server
 server.listen(PORT, () => console.log(`[Server] http://localhost:${PORT}`));
+
+
 
 
 //username- eatnmeet password-eatnmeet12!

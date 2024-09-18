@@ -11,7 +11,7 @@ export type Eventim = {
           event_kosher: boolean,
           event_foodType: string,
           event_location: Address,
-          event_price: number | string,
+          event_price: number,
           event_warning?: string,
           event_Participants:User[]
       }

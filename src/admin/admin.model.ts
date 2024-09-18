@@ -36,8 +36,8 @@ export async function updateUserByIdAdmin(_id:string,user:User){
     return await updateUser(_id,user_id,user_lstName,user_firstName,user_address,user_email,user_password,user_birthdate,user_image,user_phoneNumber,user_allergies,user_kosher);
 }
 export async function updateEventAdmin(_id:string,event:Eventim){
-    let{event_hostLName,event_hostFName,event_date,event_time,event_kosher,event_foodType,event_location,event_price,event_warning}=event;
-    return await updateEvent(_id,event_hostLName,event_hostFName,event_date,event_time,event_kosher,event_foodType,event_location,event_price,event_warning);
+    let{maxParticipants,event_hostLName,event_hostFName,event_date,event_time,event_kosher,event_foodType,event_location,event_price,event_Participants,event_warning}=event;
+    return await updateEvent(_id,maxParticipants,event_hostLName,event_hostFName,event_date,event_time,event_kosher,event_foodType,event_location,event_price,event_Participants,event_warning);
 }
 export async function deActiveUserByIdAdmin(_id:string){
     return await deActiveUser(_id);
