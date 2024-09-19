@@ -1,5 +1,5 @@
 import { Request,Response } from "express";
-import { deleteEvent, findEventById, getAllEvents, updateEvent ,SearchEventByFilter, AddParticipant} from "./event.model";
+import { deleteEvent, findEventById, getAllEvents, updateEvent ,SearchEventByFilter, AddParticipant, addEvent} from "./event.model";
 import { insertEvent } from "./event.db";
 import { Eventim } from "./event.types";
 
@@ -73,13 +73,15 @@ export async function getEventById(req:Request,res:Response) {
 }
 export async function AddNewEvent(req:Request,res:Response){
     let{event_hostLName, event_hostFName, event_date, event_time, event_kosher, event_foodType, event_location, event_price, event_warning,event_Participants,maxParticipants}=req.body;
-    if(!event_hostLName || !event_hostFName || !event_date || !event_time || !event_kosher || !event_foodType || !event_location || !event_price || !event_warning || !maxParticipants)
+    
+    if(!event_hostLName || !event_hostFName || !event_date || !event_time || !event_foodType || !event_location || !event_price || !event_warning || !maxParticipants)
           return res.status(400).json({msg:"Missing Data"});
     try{
           let event:Eventim={
             event_hostLName, event_hostFName, event_date, event_time, event_kosher, event_foodType, event_location, event_price,event_Participants,maxParticipants, event_warning
           }
-          let result= await insertEvent(event);
+          let result= await addEvent(event);
+          console.log('result',result);
           if(!result)
             res.status(400).json({msg:"Event Not Added!"});
           else{

@@ -43,7 +43,7 @@ export async function insertEvent(event:Eventim):Promise<any>{
     let mongo= new MongoClient(EventDB.connection_string);
     try{
         await mongo.connect();
-        await mongo.db(EventDB.db_name).collection(EventDB.collection).insertOne(event);
+       return await mongo.db(EventDB.db_name).collection(EventDB.collection).insertOne(event);
     }catch(error){
         throw error;
     }finally{
