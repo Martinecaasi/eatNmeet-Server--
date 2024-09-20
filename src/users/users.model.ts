@@ -1,7 +1,7 @@
 import { ObjectId } from "mongodb";
 import { checkIfDocumnetExists, deActivateUser, deleteUser, findUsers, insertUser, updateDoc, UsersDB } from "./users.db";
 import { Address, User } from "./users.type";
-import { EncryptPassword } from "../utils/utils";
+import { DecryptPassword, EncryptPassword } from "../utils/utils";
 
 export async function getAllUsers():Promise<any> {
   let query = {
@@ -25,12 +25,23 @@ export async function findUserById(id:string){
 
 export async function LoginUser(email:string,password:string){
   try{
-      let query={user_email:email,user_password:password};
-      let users= await findUsers(query);
-      return users[0];
-  }catch(error){
-      throw error;
-  }
+    let query = { user_email: email };
+    let users = await findUsers(query);
+    let user = users[0];
+
+    if (!user) {
+        throw new Error("User not found!");
+    }
+    const isPasswordCorrect = DecryptPassword(password, user.user_password);
+
+    if (!isPasswordCorrect) {
+        throw new Error("Incorrect password!");
+    }
+
+    return user; 
+} catch (error) {
+    throw error;
+    }
 }
 
 export async function registerUser(user:User){

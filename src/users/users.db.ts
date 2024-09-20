@@ -30,12 +30,12 @@ export async function findUsers(query={},projection={}):Promise<any> {
 }
 
 export async function checkIfDocumnetExists(query={}){
-
+    console.log('query',query);
     let mongo= new MongoClient(UsersDB.connection_string);
     try{
         await mongo.connect();
-       return await mongo.db(UsersDB.db_name).collection(UsersDB.collection).countDocuments(query);
-    }catch(error){
+       return await mongo.db(UsersDB.db_name).collection(UsersDB.collection).countDocuments(query);      
+    }catch(error){ 
         throw error;
     }finally{
         mongo.close();

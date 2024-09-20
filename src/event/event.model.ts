@@ -1,7 +1,7 @@
 import { ObjectId } from "mongodb";
 import { checkIfDocumnetExistsEvents, deActivateEvent, findAllEvents, insertEvent, updateDocEvent } from "./event.db";
 import { Address, Eventim} from './event.types';
-import { Document, WithId } from 'mongodb'; // ייבוא מסמכים
+import { Document, WithId } from 'mongodb'; 
 import { User } from "../users/users.type";
 
 
@@ -13,11 +13,14 @@ export async function SearchEventByFilter(filters:any):Promise<Eventim[]> {
           $lte: filters.event_date.$lte
         };
     }
+    if(filters.event_userId){
+        query.event_userId = filters.event_userId;       
+    }
     if (filters.event_kosher !== undefined) {
         query.event_kosher = filters.event_kosher;
     }
     if (filters.event_foodType) {
-        query.event_foodType = filters.foodType;
+        query.event_foodType = filters.event_foodType;
     }
     if (filters.event_price) {
         query.event_price = { $lte: parseFloat(filters.event_price) };
@@ -39,6 +42,7 @@ export async function SearchEventByFilter(filters:any):Promise<Eventim[]> {
         const mappedEvents: Eventim[] = events.map(event => ({
             maxParticipants: event.maxParticipants,
             _id: event._id,
+            event_userId: event.event_userId,
             event_hostLName: event.event_hostLName,
             event_hostFName: event.event_hostFName,
             event_date: event.event_date,
@@ -95,7 +99,7 @@ export async function AddParticipant(_id:string,event_Participant:User) {
         let query={_id:new ObjectId(_id)};
         let events=await findAllEvents(query);
         if(events.length<1){
-          throw new Error("event not fount!");
+          throw new Error("event not found!");
         }
         let event=events[0] as Eventim;
         if(event.maxParticipants<=event.event_Participants.length){
@@ -108,10 +112,10 @@ export async function AddParticipant(_id:string,event_Participant:User) {
     }
 }
 
-export async function updateEvent(_id:string,event_hostLName: string,event_hostFName: string,event_date: Date,event_time: string,event_kosher: boolean,event_foodType: string,event_location:Address,event_price: number ,event_Participants:User[],maxParticipants:number,event_warning?: string) {
+export async function updateEvent(_id:string,event_userId:number,event_hostLName: string,event_hostFName: string,event_date: Date,event_time: string,event_kosher: boolean,event_foodType: string,event_location:Address,event_price: number ,event_Participants:User[],maxParticipants:number,event_warning?: string) {
     try{
         let event:Eventim={
-            _id:new ObjectId(_id), event_hostLName, event_hostFName, event_date, event_time, event_kosher, event_foodType, event_location, event_price, event_warning, event_Participants, maxParticipants
+            _id:new ObjectId(_id),event_userId, event_hostLName, event_hostFName, event_date, event_time, event_kosher, event_foodType, event_location, event_price, event_warning, event_Participants, maxParticipants
         }
         return await updateDocEvent(event);
     }catch(error){

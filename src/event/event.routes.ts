@@ -1,10 +1,12 @@
 import { Router } from "express";
-import { AddNewEvent, EditEvent, LogiclyDeleteEvent, getAll, getEventById ,SearchEvent,getEventsNextWeek, AddNewParticipant} from "./event.controller";
+import { AddNewEvent, EditEvent, LogiclyDeleteEvent, getAll, getEventById ,SearchEvent,getEventsNextWeek, AddNewParticipant, getEventsForUser, getParticipants} from "./event.controller";
 
 const EventRouter=Router();
 
 EventRouter.put('/AddParticipantToEvent/:_id',AddNewParticipant);
 EventRouter.post('/GetAllEvents',getAll);
+EventRouter.get('/RegisteredEvents/:_id',getEventsForUser);
+EventRouter.get('/EventsParticipants/:_id',getParticipants);
 EventRouter.get('/find/:id',getEventById);
 EventRouter.post('/AddEvent',AddNewEvent);
 EventRouter.post('/SearchEvent',SearchEvent);

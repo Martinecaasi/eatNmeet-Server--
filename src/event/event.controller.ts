@@ -1,6 +1,5 @@
 import { Request,Response } from "express";
 import { deleteEvent, findEventById, getAllEvents, updateEvent ,SearchEventByFilter, AddParticipant, addEvent} from "./event.model";
-import { insertEvent } from "./event.db";
 import { Eventim } from "./event.types";
 
 export async function getAll(req:Request,res:Response) {
@@ -16,7 +15,43 @@ export async function getAll(req:Request,res:Response) {
               res.status(500).json(error);
     }
 }
-
+export async function getParticipants(req:Request,res:Response) {      
+      try{
+            let {_id}=req.params;
+            if(!_id|| _id.length<24) {return res.status(400).json({msg:"Wrong Id"});}
+            let event= await findEventById(_id);
+            if(!event){
+              return res.status(400).json({msg:"Event Not Found!"});
+            }
+            if (!event.event_Participants || event.event_Participants.length === 0) {
+                  return res.status(200).json({ msg: "No Participants found for this event!" });
+              }
+              return res.status(200).json(event.event_Participants);     
+          } catch (error) {
+              return res.status(500).json({ error: "An error occurred", details: error });
+          }
+}
+export async function getEventsForUser(req:Request,res:Response) {
+      try{
+            let {_id}=req.params;
+            if(!_id|| _id.length<24) {return res.status(400).json({msg:"Wrong Id"});}
+            let events = await getAllEvents();
+            const userEvents = events.filter(event => {
+                  return event.event_Participants.some((participant: { _id: { toString: () => string; }; }) => {
+                      return participant._id.toString() === _id; 
+                  });
+              });
+      
+              if (userEvents.length === 0) {
+                  return res.status(200).json({ msg: "No Events Found for this user!" });
+              }
+      
+              return res.status(200).json(userEvents);
+      
+          } catch (error) {
+              return res.status(500).json({ error: "An error occurred", details: error });
+          }
+}
 
 export async function SearchEvent(req:Request,res:Response) {
       try{
@@ -72,27 +107,72 @@ export async function getEventById(req:Request,res:Response) {
           
 }
 export async function AddNewEvent(req:Request,res:Response){
-    let{event_hostLName, event_hostFName, event_date, event_time, event_kosher, event_foodType, event_location, event_price, event_warning,event_Participants,maxParticipants}=req.body;
+    let{
+       event_hostLName,
+       event_hostFName,
+       event_userId,
+       event_date, 
+       event_time,
+       event_kosher,
+       event_foodType,
+       event_location,
+       event_price,
+       event_warning,
+       event_Participants,
+       maxParticipants 
+       }=req.body;
     
-    if(!event_hostLName || !event_hostFName || !event_date || !event_time || !event_foodType || !event_location || !event_price || !event_warning || !maxParticipants)
+    if(
+      !event_userId ||
+      !event_hostLName || 
+      !event_hostFName || 
+      !event_date ||
+      !event_time || 
+      !event_foodType || 
+      !event_location || 
+      !event_price || 
+      !event_warning || 
+      !maxParticipants
+      )
           return res.status(400).json({msg:"Missing Data"});
     try{
-          let event:Eventim={
-            event_hostLName, event_hostFName, event_date, event_time, event_kosher, event_foodType, event_location, event_price,event_Participants,maxParticipants, event_warning
-          }
-          let result= await addEvent(event);
-          console.log('result',result);
-          if(!result)
-            res.status(400).json({msg:"Event Not Added!"});
-          else{
-            event._id=result.insertedId;
-            res.status(200).json({event});
-          }   
-          
-    }catch(error){
-          res.status(500).json(error);
-    }
+      let userEvents = await SearchEventByFilter({ event_userId });
+        
+        if (userEvents && userEvents.length > 0) {
+            const eventOnSameDate = userEvents.some(event => {
+                return new Date(event.event_date).toDateString() === new Date(event_date).toDateString();
+            });
 
+            if (eventOnSameDate) {
+                return res.status(400).json({ msg: "You already have an event on this date!" });
+            }
+        }
+          let event:Eventim = {
+           event_userId, 
+           event_hostLName, 
+           event_hostFName, 
+           event_date, 
+           event_time, 
+           event_kosher, 
+           event_foodType, 
+           event_location, 
+           event_price,
+           event_Participants,
+           maxParticipants, 
+           event_warning
+          };
+
+          let result= await addEvent(event);      
+          console.log('result',result);
+          if(!result){
+             res.status(400).json({msg:"Event Not Added!"});
+            }          
+            event._id=result.insertedId;
+            res.status(200).json({ event, msg: "Event added and user calendar updated successfully" });
+    
+        } catch (error) {
+            res.status(500).json(error);
+        }
 }
 export async function AddNewParticipant(req:Request,res:Response){
    let{_id}=req.params;
@@ -148,4 +228,8 @@ export async function LogiclyDeleteEvent(req:Request,res:Response){
 
 
 
+
+function updateDocUser(user: any) {
+      throw new Error("Function not implemented.");
+}
 

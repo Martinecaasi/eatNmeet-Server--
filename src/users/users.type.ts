@@ -1,4 +1,5 @@
 import { ObjectId } from "mongodb";
+import { Eventim } from "../event/event.types";
 
 export type User={
       _id?:ObjectId;
@@ -18,6 +19,8 @@ export type User={
       user_eventCounter?:number;
       user_cancellationCounter?:number;
       user_hostingCounter?:number;
+      user_critics?:string[];
+      user_about?:string;
 }
 
 export type Address={
