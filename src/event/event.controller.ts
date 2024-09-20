@@ -1,6 +1,7 @@
 import { Request,Response } from "express";
 import { deleteEvent, findEventById, getAllEvents, updateEvent ,SearchEventByFilter, AddParticipant, addEvent} from "./event.model";
 import { Eventim } from "./event.types";
+import { deActivateEvent, ensureParticipantsArrayExists } from "./event.db";
 
 export async function getAll(req:Request,res:Response) {
     
@@ -31,28 +32,35 @@ export async function getParticipants(req:Request,res:Response) {
               return res.status(500).json({ error: "An error occurred", details: error });
           }
 }
-export async function getEventsForUser(req:Request,res:Response) {
-      try{
-            let {_id}=req.params;
-            if(!_id|| _id.length<24) {return res.status(400).json({msg:"Wrong Id"});}
-            let events = await getAllEvents();
-            const userEvents = events.filter(event => {
-                  return event.event_Participants.some((participant: { _id: { toString: () => string; }; }) => {
-                      return participant._id.toString() === _id; 
-                  });
-              });
-      
-              if (userEvents.length === 0) {
-                  return res.status(200).json({ msg: "No Events Found for this user!" });
-              }
-      
-              return res.status(200).json(userEvents);
-      
-          } catch (error) {
-              return res.status(500).json({ error: "An error occurred", details: error });
+export async function getEventsForUser(req: Request, res: Response) {
+      try {
+          await ensureParticipantsArrayExists();
+  
+          let { _id } = req.params;
+          if (!_id || _id.length < 24) {
+              return res.status(400).json({ msg: "Wrong Id" });
           }
-}
-
+          
+          let events = await getAllEvents();
+          const userEvents = events.filter(event => {
+              return event.event_Participants.some((participant: { _id: { toString: () => string; }; }) => {
+                  return participant._id.toString() === _id;
+              });
+          });
+  
+          if (userEvents.length === 0) {
+              return res.status(200).json({ msg: "No Events Found for this user!" });
+          }
+  
+          return res.status(200).json(userEvents);
+  
+      } catch (error) {
+          return res.status(500).json({ error: "An error occurred", details: error });
+      }
+  }
+  
+  
+   
 export async function SearchEvent(req:Request,res:Response) {
       try{
             let events=await SearchEventByFilter(req.body);
@@ -176,7 +184,7 @@ export async function AddNewEvent(req:Request,res:Response){
 }
 export async function AddNewParticipant(req:Request,res:Response){
    let{_id}=req.params;
-   let{event_Participant}=req.body;
+   let {event_Participant}=req.body;
    try{
          let result= await AddParticipant(_id,event_Participant);
          res.status(200).json({result});
@@ -219,7 +227,7 @@ export async function LogiclyDeleteEvent(req:Request,res:Response){
     if(!_id|| _id.length<24)
           return res.status(400).json({msg:"Wrong Id"});
     try{
-          let result= await deleteEvent(_id);
+          let result= await deActivateEvent(_id);
           res.status(201).json({result});
     }catch(error){
           res.status(500).json(error);

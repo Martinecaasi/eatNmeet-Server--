@@ -14,6 +14,22 @@ const EventDB={
           }
 }
 
+export async function ensureParticipantsArrayExists(): Promise<void> {
+    let mongo = new MongoClient(EventDB.connection_string);
+    try {
+        await mongo.connect();
+        await mongo.db(EventDB.db_name).collection(EventDB.collection).updateMany(
+            { $or: [{ event_Participants: { $exists: false } }, { event_Participants: { $not: { $type: "array" } } }] },
+            { $set: { event_Participants: [] } }
+        );
+        console.log("Checked and updated events where event_Participants was missing or not an array.");
+    } catch (error) {
+        console.error("Error updating event_Participants:", error);
+        throw error;
+    } finally {
+        await mongo.close();
+    }
+}
 export async function findAllEvents(query={},projection={}){
     let mongo= new MongoClient(EventDB.connection_string);
     try{

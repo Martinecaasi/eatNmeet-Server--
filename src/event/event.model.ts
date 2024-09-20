@@ -1,5 +1,5 @@
 import { ObjectId } from "mongodb";
-import { checkIfDocumnetExistsEvents, deActivateEvent, findAllEvents, insertEvent, updateDocEvent } from "./event.db";
+import { checkIfDocumnetExistsEvents, deActivateEvent,deleteEvent as deleteEventDB, findAllEvents, insertEvent, updateDocEvent } from "./event.db";
 import { Address, Eventim} from './event.types';
 import { Document, WithId } from 'mongodb'; 
 import { User } from "../users/users.type";
@@ -62,14 +62,22 @@ export async function SearchEventByFilter(filters:any):Promise<Eventim[]> {
 }
 
 export async function getAllEvents() {
-    let query={
-        $or:[
-            {isActive:{$exists:false}},
-            {isActive:true}
-        ]
+    try {
+        let query = {
+            $or: [
+                { isActive: { $exists: false } },
+                { isActive: true }
+            ]
+        };
+        let events = await findAllEvents(query);
+        console.log('Found events:', events); 
+        return events;
+    } catch (error) {
+        console.error('Error fetching events:', error);  
+        throw error;
     }
-    return await findAllEvents(query);  
 }
+
 
 export async function findEventById(_id:string):Promise<any> {
     try{
@@ -135,7 +143,7 @@ export async function deActiveEvent(_id:string) {
 
 export async function deleteEvent(_id:string) {
     try{
-        return await deleteEvent(_id);
+        return await deleteEventDB(_id);
     }catch(error){
         throw error;
     }
