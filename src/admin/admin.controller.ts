@@ -6,11 +6,11 @@ import { EditUser, LogiclyDeleteUser, PhysicallyDeleteUser, UserRegister,getUser
 import {AdminLogin as adminLogin} from "./admin.model";
 export async function AdminLogin(req:Request,res:Response)
 {
-    let{Admin_email,Admin_password}=req.body;
-    if(!Admin_email || !Admin_password)
+    let{user_email,user_password}=req.body;
+    if(!user_email || !user_password)
               return res.status(400).json({msg:"Invalid email or password"});
     try{
-              let admin=await adminLogin(Admin_email,Admin_password);
+              let admin=await adminLogin(user_email,user_password);
               if(admin===null)
                         res.status(200).json({msg:"User Not Found!"});
               else

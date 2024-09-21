@@ -30,11 +30,13 @@ export async function ensureParticipantsArrayExists(): Promise<void> {
         await mongo.close();
     }
 }
-export async function findAllEvents(query={},projection={}){
+export async function findAllEvents(query:any={},projection:any={}){
+    console.log("Query:", query);
     let mongo= new MongoClient(EventDB.connection_string);
     try{
         await mongo.connect();
         let events= await mongo.db(EventDB.db_name).collection(EventDB.collection).find(query,{projection}).toArray();
+        console.log("Found events:", events);
         return events;
     }catch(error){
         throw error;

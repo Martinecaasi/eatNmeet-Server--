@@ -4,7 +4,7 @@ import { User } from "../users/users.type"
 export type Eventim = {
           maxParticipants:number,
           _id?: ObjectId,
-          event_userId:number,
+          event_userId:string,
           event_hostLName: string,
           event_hostFName: string,
           event_date: Date,

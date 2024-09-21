@@ -7,7 +7,7 @@ import { findUsersAdmin } from "./admin.db";
 import { updateDocEvent } from "../event/event.db";
 export async function AdminLogin(email:string,password:string){
     try{
-        let query={Admin_email:email,Admin_password:password};
+        let query={user_email:email,user_password:password};
         let admin= await findUsersAdmin(query);
         return admin;
     }catch(error){

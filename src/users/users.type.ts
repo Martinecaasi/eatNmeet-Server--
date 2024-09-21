@@ -1,5 +1,4 @@
 import { ObjectId } from "mongodb";
-import { Eventim } from "../event/event.types";
 
 export type User={
       _id?:ObjectId;

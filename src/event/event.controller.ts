@@ -1,5 +1,5 @@
 import { Request,Response } from "express";
-import { deleteEvent, findEventById, getAllEvents, updateEvent ,SearchEventByFilter, AddParticipant, addEvent} from "./event.model";
+import { deleteEvent, findEventById, getAllEvents, updateEvent ,SearchEventByFilter, AddParticipant, addEvent, EventsNextWeek, RemoveParticipantFromEvent} from "./event.model";
 import { Eventim } from "./event.types";
 import { deActivateEvent, ensureParticipantsArrayExists } from "./event.db";
 
@@ -76,19 +76,16 @@ export async function SearchEvent(req:Request,res:Response) {
 export async function getEventsNextWeek(req: Request, res: Response) {
       const today = new Date(); 
       const nextWeek = new Date();
-      nextWeek.setDate(today.getDate() + 7); 
     
       today.setHours(0, 0, 0, 0);
+      nextWeek.setDate(today.getDate() + 7); 
       nextWeek.setHours(23, 59, 59, 999); 
     
       try {
-        const events = await SearchEventByFilter({
-          event_date: {
-            $gte: today,  
-            $lte: nextWeek,
-          }
-        });
-    
+        const events = await EventsNextWeek(today, nextWeek);
+        if (events.length === 0) {
+            return res.status(200).json({ msg: "No events found for the next week." });
+        }
         res.status(200).json(events);
       } catch (error) {
         res.status(500).json({ msg: 'Error fetching events for next week', error: error });
@@ -96,12 +93,12 @@ export async function getEventsNextWeek(req: Request, res: Response) {
 }
 export async function getEventById(req:Request,res:Response) {
 
-          let{id}=req.params;
+          let{_id}=req.params;
           
-          if(!id|| id.length<24)
+          if(!_id|| _id.length<24)
                     return res.status(400).json({msg:"Wrong Id"});
           try{
-                    let event= await findEventById(id);
+                    let event= await findEventById(_id);
                     if(!event)
                     res.status(400).json({msg:"Event Not Found!"});
                     else
@@ -152,6 +149,7 @@ export async function AddNewEvent(req:Request,res:Response){
                 return res.status(400).json({ msg: "You already have an event on this date!" });
             }
         }
+          event_Participants=[] ;
           let event:Eventim = {
            event_userId, 
            event_hostLName, 
@@ -181,8 +179,9 @@ export async function AddNewEvent(req:Request,res:Response){
 }
 export async function AddNewParticipant(req:Request,res:Response){
    let{_id}=req.params;
-   let {event_userId}=req.body;
+   let {_id:event_userId}=req.body;
    try{
+    console.log('event_userId',event_userId);
          let result= await AddParticipant(_id,event_userId);
          res.status(200).json({result});
    }   
@@ -190,13 +189,13 @@ export async function AddNewParticipant(req:Request,res:Response){
          res.status(500).json(error);
    }
 }
-//לעדכן maxParticipants
+
 export async function EditEvent(req:Request,res:Response){
     let{_id}=req.params;    
     let{event_hostLName,event_hostFName,event_date,event_time,event_kosher,event_foodType,event_location,event_price,event_warning,event_Participants,maxParticipants}=req.body;
     if(!_id|| _id.length<24)
         return res.status(400).json({msg:"Wrong Id"});
-    if(!event_hostLName || !event_hostFName || !event_date || !event_time || !event_kosher || !event_foodType || !event_location || !event_price || !event_warning || !maxParticipants)
+    if(!event_hostLName || !event_hostFName || !event_date || !event_time  || !event_foodType || !event_location || !event_price || !event_warning || !maxParticipants)
         return res.status(400).json({msg:"Missing Data"});
     try{
           let result= await updateEvent(_id,event_hostLName,event_hostFName,event_date,event_time,event_kosher,event_foodType,event_location,event_price,event_Participants,maxParticipants,event_warning);
@@ -205,6 +204,22 @@ export async function EditEvent(req:Request,res:Response){
           res.status(500).json(error);
     }
 
+}
+export async function RemoveParticipant(req:Request,res:Response){
+    let { _id: eventId } = req.params
+    let {_id:userId}=req.body;
+    if(!eventId|| eventId.length<24)
+        return res.status(400).json({msg:"Wrong Id"});
+    if(!userId|| userId.length<24){
+        return res.status(400).json({msg:"Missing Data"});
+    }
+    try{
+          let result= await RemoveParticipantFromEvent(eventId,userId);
+          console.log('result',result);
+          res.status(200).json({result});
+    }catch(error){
+          res.status(500).json(error);
+    }
 }
 
 export async function PhysicallyDeleteEvent(req:Request,res:Response){
