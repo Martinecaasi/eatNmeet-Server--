@@ -72,7 +72,7 @@ export async function updateDocEvent(event:Eventim){
     try{
         await mongo.connect();
         return await mongo.db(EventDB.db_name).collection(EventDB.collection).updateOne(
-            {_id:event},
+            {_id:event._id},
             {$set:event}
         );
     }catch(error){

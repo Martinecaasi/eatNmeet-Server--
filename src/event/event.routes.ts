@@ -3,10 +3,10 @@ import { AddNewEvent, EditEvent, LogiclyDeleteEvent, getAll, getEventById ,Searc
 
 const EventRouter=Router();
 
-EventRouter.put('/AddParticipantToEvent/:_id',AddNewParticipant);
+EventRouter.put('/AddParticipantToEvent/:_id',AddNewParticipant);//
 EventRouter.get('/GetAllEvents',getAll);//
-EventRouter.get('/RegisteredEvents/:_id',getEventsForUser);
-EventRouter.get('/EventsParticipants/:_id',getParticipants);
+EventRouter.get('/RegisteredEvents/:_id',getEventsForUser);//
+EventRouter.get('/EventsParticipants/:_id',getParticipants);//
 EventRouter.get('/find/:id',getEventById);//
 EventRouter.post('/AddEvent',AddNewEvent);//
 EventRouter.post('/SearchEvent',SearchEvent);//

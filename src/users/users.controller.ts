@@ -50,14 +50,14 @@ export async function UserLogin(req:Request,res:Response)
 }
 
 export async function UserRegister(req:Request,res:Response){
-          let{costumerNum,user_id,user_lastName,user_firstName,user_email,user_password,user_birthdate,user_image,user_phoneNumber,user_allergies,user_kosher,user_address}=req.body;
-          if(!costumerNum||!user_id || !user_lastName || !user_firstName || !user_email || !user_password || !user_birthdate || !user_image || !user_phoneNumber || !user_allergies || !user_kosher || !user_address)
+          let{user_id,user_lastName,user_firstName,user_email,user_password,user_birthdate,user_image,user_phoneNumber,user_allergies,user_kosher,user_address}=req.body;
+          if(!user_id || !user_lastName || !user_firstName || !user_email || !user_password || !user_birthdate || !user_image || !user_phoneNumber || !user_allergies || !user_kosher || !user_address)
                     return res.status(400).json({msg:"Missing Data"});
                   
           try{
                     let user:User={
                               user_id, user_lastName, user_firstName, user_email, user_password, user_birthdate, user_image, user_phoneNumber, user_allergies, user_kosher,
-                              costumerNum,
+                              
                               user_address: {
                                         city: user_address.city,
                                         street_Name: user_address.street_Name,

@@ -36,8 +36,9 @@ export async function getEventsForUser(req: Request, res: Response) {
       try {
           await ensureParticipantsArrayExists();
   
-          let { _id } = req.params;
-          if (!_id || _id.length < 24) {
+          let {_id}=req.params;
+
+          if (!_id|| _id.length < 24) {
               return res.status(400).json({ msg: "Wrong Id" });
           }
           
@@ -180,9 +181,9 @@ export async function AddNewEvent(req:Request,res:Response){
 }
 export async function AddNewParticipant(req:Request,res:Response){
    let{_id}=req.params;
-   let {event_Participant}=req.body;
+   let {event_userId}=req.body;
    try{
-         let result= await AddParticipant(_id,event_Participant);
+         let result= await AddParticipant(_id,event_userId);
          res.status(200).json({result});
    }   
    catch(error){

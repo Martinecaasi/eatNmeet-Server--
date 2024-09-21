@@ -3,7 +3,6 @@ import { Eventim } from "../event/event.types";
 
 export type User={
       _id?:ObjectId;
-      costumerNum?:number;
       user_id:number;
       user_lastName:string;
       user_firstName:string;

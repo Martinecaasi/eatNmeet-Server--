@@ -3,6 +3,7 @@ import { checkIfDocumnetExistsEvents, deActivateEvent,deleteEvent as deleteEvent
 import { Address, Eventim} from './event.types';
 import { Document, WithId } from 'mongodb'; 
 import { User } from "../users/users.type";
+import { findUserById } from "../users/users.model";
 
 
 export async function SearchEventByFilter(filters:any):Promise<Eventim[]> {
@@ -102,18 +103,29 @@ export async function addEvent(event:Eventim) {
         throw error;
     }
 }
-export async function AddParticipant(_id:string,event_Participant:User) {
+export async function AddParticipant(_id:string,event_userId:string) {
     try{
         let query={_id:new ObjectId(_id)};
         let events=await findAllEvents(query);
         if(events.length<1){
           throw new Error("event not found!");
         }
+
         let event=events[0] as Eventim;
+        if (!event.event_Participants) {
+            event.event_Participants = [];
+        }   
+        console.log("Before adding user:", event.event_Participants);    
         if(event.maxParticipants<=event.event_Participants.length){
           throw new Error("event is full!");
         }
-        event.event_Participants.push(event_Participant);
+        let user= await findUserById(event_userId);
+        if(!user){
+          throw new Error("user not found!");
+        }
+
+        event.event_Participants.push(user);
+        console.log("After adding user:", event.event_Participants);
         return await updateDocEvent(event);
     }catch(error){
         throw error;
