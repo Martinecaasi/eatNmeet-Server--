@@ -4,16 +4,15 @@ import { AddNewEvent, EditEvent, LogiclyDeleteEvent, getAll, getEventById ,Searc
 const EventRouter=Router();
 
 EventRouter.put('/AddParticipantToEvent/:_id',AddNewParticipant);
-EventRouter.get('/GetAllEvents',getAll);
+EventRouter.get('/GetAllEvents',getAll);//
 EventRouter.get('/RegisteredEvents/:_id',getEventsForUser);
 EventRouter.get('/EventsParticipants/:_id',getParticipants);
-EventRouter.get('/find/:id',getEventById);
-EventRouter.post('/AddEvent',AddNewEvent);
-EventRouter.post('/SearchEvent',SearchEvent);
-EventRouter.post('/NextWeekEvents',getEventsNextWeek);
-EventRouter.put('/EditEvent/:_id',EditEvent);
-EventRouter.delete('/Logic/delete/:_id',LogiclyDeleteEvent);
-EventRouter.delete('/Physic/delete/:_id',PhysicallyDeleteEvent);
-
+EventRouter.get('/find/:id',getEventById);//
+EventRouter.post('/AddEvent',AddNewEvent);//
+EventRouter.post('/SearchEvent',SearchEvent);//
+EventRouter.post('/NextWeekEvents',getEventsNextWeek);//
+EventRouter.put('/EditEvent/:_id',EditEvent);//
+EventRouter.delete('/Logic/delete/:_id',LogiclyDeleteEvent);//
+EventRouter.delete('/Physic/delete/:_id',PhysicallyDeleteEvent);//
 
 export default EventRouter;

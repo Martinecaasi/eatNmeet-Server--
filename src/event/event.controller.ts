@@ -73,27 +73,23 @@ export async function SearchEvent(req:Request,res:Response) {
       }      
 }
 export async function getEventsNextWeek(req: Request, res: Response) {
-      const today = new Date(); // Current date
+      const today = new Date(); 
       const nextWeek = new Date();
-      nextWeek.setDate(today.getDate() + 7); // One week from today
+      nextWeek.setDate(today.getDate() + 7); 
     
-      // Remove the time part from today's date to compare only dates
       today.setHours(0, 0, 0, 0);
-      nextWeek.setHours(23, 59, 59, 999); // Set to the end of next week
+      nextWeek.setHours(23, 59, 59, 999); 
     
       try {
-        // Query for events with event_date between today and next week
         const events = await SearchEventByFilter({
           event_date: {
-            $gte: today,  // Greater than or equal to today
-            $lte: nextWeek, // Less than or equal to one week from today
+            $gte: today,  
+            $lte: nextWeek,
           }
         });
     
-        // Return the found events
         res.status(200).json(events);
       } catch (error) {
-        // Handle any errors that occur during the query
         res.status(500).json({ msg: 'Error fetching events for next week', error: error });
       }
 }

@@ -15,11 +15,6 @@ export type User={
       user_phoneNumber:string;
       user_allergies:string;
       user_kosher:boolean;
-      user_reviews?:String;
-      user_eventCounter?:number;
-      user_cancellationCounter?:number;
-      user_hostingCounter?:number;
-      user_critics?:string[];
       user_about?:string;
 }
 

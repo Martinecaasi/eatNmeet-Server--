@@ -85,13 +85,13 @@ export async function UserRegister(req:Request,res:Response){
 
 export async function EditUser(req:Request,res:Response){
           let{_id}=req.params;
-          let{user_id,user_lastName,user_firstName,user_address,user_email,user_password,user_birthdate,user_image,user_phoneNumber,user_allergies,user_kosher}=req.body;
+          let{user_id,user_lastName,user_firstName,user_address,user_email,user_password,user_birthdate,user_image,user_phoneNumber,user_allergies,user_kosher,user_about}=req.body;
           if(!_id|| _id.length<24)
                     return res.status(400).json({msg:"Wrong Id"});
-          if(!user_id || !user_lastName || !user_firstName || !user_email || !user_password || !user_birthdate || !user_image || !user_phoneNumber || !user_allergies || !user_kosher || !user_address)
+          if(!user_id || !user_lastName || !user_firstName || !user_email || !user_password || !user_birthdate || !user_image || !user_phoneNumber || !user_allergies || !user_kosher || !user_address )
                     return res.status(400).json({msg:"Missing Data"});
           try{
-            let result = await updateUser(_id, user_id, user_lastName, user_firstName, user_address, user_email, user_password, user_birthdate, user_image, user_phoneNumber, user_allergies, user_kosher);
+            let result = await updateUser(_id, user_id, user_lastName, user_firstName, user_address, user_email, user_password, user_birthdate, user_image, user_phoneNumber, user_allergies, user_kosher, user_about);
             res.status(200).json({result});
           }catch(error){
                     res.status(500).json(error);
