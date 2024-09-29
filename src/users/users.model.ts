@@ -23,26 +23,31 @@ export async function findUserById(id:string){
   }
 }
 
-export async function LoginUser(email:string,password:string){
-  try{
-    let query = { user_email: email };
-    let users = await findUsers(query);
-    let user = users[0];
+export async function LoginUser(email: string, password: string) {
+  try {
+      let query = { user_email: email };
+      let users = await findUsers(query);
+      let user = users[0];
 
-    if (!user) {
-        throw new Error("User not found!");
-    }
-    const isPasswordCorrect = DecryptPassword(password, user.user_password);
+      if (!user) {
+          console.error("User not found!");
+          throw new Error("User not found!");
+      }
+      
+      const isPasswordCorrect = DecryptPassword(password, user.user_password);
 
-    if (!isPasswordCorrect) {
-        throw new Error("Incorrect password!");
-    }
+      if (!isPasswordCorrect) {
+          console.error("Incorrect password for user:", email);
+          throw new Error("Incorrect password!");
+      }
 
-    return user; 
-} catch (error) {
-    throw error;
-    }
+      return user; 
+  } catch (error) {
+      console.error("Error in LoginUser:", error);
+      throw error;
+  }
 }
+
 
 export async function registerUser(user:User){
   try{

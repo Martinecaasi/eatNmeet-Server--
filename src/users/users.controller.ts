@@ -36,13 +36,17 @@ export async function getUserById(req:Request,res:Response) {
 export async function UserLogin(req:Request,res:Response)
 {
           let{user_email,user_password}=req.body;
+          console.log(user_email,user_password);
           if(!user_email || !user_password)
                     return res.status(400).json({msg:"Invalid email or password"});
           try{
+            console.log(user_email,user_password);
                     let user=await LoginUser(user_email,user_password);
+                    console.log(user);
                     if(!user)
                               res.status(200).json({msg:"User Not Found!"});
                     else
+                    console.log("user found",user.user_id);
                               res.status(200).json({msg:"User Found!",user});
           }catch(error){
                     res.status(500).json(error);

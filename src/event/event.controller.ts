@@ -1,9 +1,9 @@
 import { Request,Response } from "express";
-import { deleteEvent, findEventById, getAllEvents, updateEvent ,SearchEventByFilter, AddParticipant, addEvent, EventsNextWeek, RemoveParticipantFromEvent} from "./event.model";
+import { deleteEvent, findEventById, getAllEvents, updateEvent ,SearchEventByFilter, AddParticipant, addEvent, EventsNextWeek, RemoveParticipantFromEvent, deActiveEvent} from "./event.model";
 import { Eventim } from "./event.types";
 import { deActivateEvent, ensureParticipantsArrayExists } from "./event.db";
 
-export async function getAll(req:Request,res:Response) {
+export async function getAll(req:Request,res:Response) {//
     
     try{
               let events = await getAllEvents();
@@ -16,7 +16,7 @@ export async function getAll(req:Request,res:Response) {
               res.status(500).json(error);
     }
 }
-export async function getParticipants(req:Request,res:Response) {      
+export async function getParticipants(req:Request,res:Response) {   //   
       try{
             let {_id}=req.params;
             if(!_id|| _id.length<24) {return res.status(400).json({msg:"Wrong Id"});}
@@ -32,29 +32,23 @@ export async function getParticipants(req:Request,res:Response) {
               return res.status(500).json({ error: "An error occurred", details: error });
           }
 }
-export async function getEventsForUser(req: Request, res: Response) {
+export async function getEventsForUser(req: Request, res: Response) {//
       try {
-          await ensureParticipantsArrayExists();
-  
+          await ensureParticipantsArrayExists(); 
           let {_id}=req.params;
-
           if (!_id|| _id.length < 24) {
               return res.status(400).json({ msg: "Wrong Id" });
-          }
-          
+          }         
           let events = await getAllEvents();
           const userEvents = events.filter(event => {
               return event.event_Participants.some((participant: { _id: { toString: () => string; }; }) => {
                   return participant._id.toString() === _id;
               });
-          });
-  
+          });  
           if (userEvents.length === 0) {
               return res.status(200).json({ msg: "No Events Found for this user!" });
-          }
-  
+          }  
           return res.status(200).json(userEvents);
-  
       } catch (error) {
           return res.status(500).json({ error: "An error occurred", details: error });
       }
@@ -73,13 +67,10 @@ export async function SearchEvent(req:Request,res:Response) {
             res.status(500).json(error);
       }      
 }
-export async function getEventsNextWeek(req: Request, res: Response) {
+export async function getEventsNextWeek(req: Request, res: Response) {//
       const today = new Date(); 
-      const nextWeek = new Date();
-    
-      today.setHours(0, 0, 0, 0);
+      const nextWeek = new Date();    
       nextWeek.setDate(today.getDate() + 7); 
-      nextWeek.setHours(23, 59, 59, 999); 
     
       try {
         const events = await EventsNextWeek(today, nextWeek);
@@ -91,7 +82,7 @@ export async function getEventsNextWeek(req: Request, res: Response) {
         res.status(500).json({ msg: 'Error fetching events for next week', error: error });
       }
 }
-export async function getEventById(req:Request,res:Response) {
+export async function getEventById(req:Request,res:Response) {//
 
           let{_id}=req.params;
           
@@ -108,7 +99,7 @@ export async function getEventById(req:Request,res:Response) {
           }
           
 }
-export async function AddNewEvent(req:Request,res:Response){
+export async function AddNewEvent(req:Request,res:Response){//
     let{
        event_hostLName,
        event_hostFName,
@@ -121,7 +112,9 @@ export async function AddNewEvent(req:Request,res:Response){
        event_price,
        event_warning,
        event_Participants,
-       maxParticipants 
+       maxParticipants ,
+       event_description,
+       event_name
        }=req.body;
     
     if(
@@ -133,13 +126,11 @@ export async function AddNewEvent(req:Request,res:Response){
       !event_foodType || 
       !event_location || 
       !event_price || 
-      !event_warning || 
-      !maxParticipants
+      !maxParticipants 
       )
           return res.status(400).json({msg:"Missing Data"});
     try{
       let userEvents = await SearchEventByFilter({ event_userId });
-        
         if (userEvents && userEvents.length > 0) {
             const eventOnSameDate = userEvents.some(event => {
                 return new Date(event.event_date).toDateString() === new Date(event_date).toDateString();
@@ -162,7 +153,9 @@ export async function AddNewEvent(req:Request,res:Response){
            event_price,
            event_Participants,
            maxParticipants, 
-           event_warning
+           event_warning,
+           event_description,
+           event_name
           };
 
           let result= await addEvent(event);      
@@ -177,7 +170,7 @@ export async function AddNewEvent(req:Request,res:Response){
             res.status(500).json(error);
         }
 }
-export async function AddNewParticipant(req:Request,res:Response){
+export async function AddNewParticipant(req:Request,res:Response){//
    let{_id}=req.params;
    let {_id:event_userId}=req.body;
    try{
@@ -190,15 +183,40 @@ export async function AddNewParticipant(req:Request,res:Response){
    }
 }
 
-export async function EditEvent(req:Request,res:Response){
+export async function EditEvent(req:Request,res:Response){//
     let{_id}=req.params;    
-    let{event_hostLName,event_hostFName,event_date,event_time,event_kosher,event_foodType,event_location,event_price,event_warning,event_Participants,maxParticipants}=req.body;
+    let{
+        event_hostLName,
+        event_hostFName,
+        event_date,
+        event_time,
+        event_kosher,
+        event_foodType,
+        event_location,
+        event_price,
+        event_warning,
+        event_Participants,
+        maxParticipants,
+        event_description,
+        event_name
+    }=req.body;
     if(!_id|| _id.length<24)
         return res.status(400).json({msg:"Wrong Id"});
-    if(!event_hostLName || !event_hostFName || !event_date || !event_time  || !event_foodType || !event_location || !event_price || !event_warning || !maxParticipants)
+    if(
+         !event_hostLName 
+         || !event_hostFName
+         || !event_date
+         || !event_time  
+         || !event_foodType 
+         || !event_location 
+         || !event_price 
+         || !event_warning 
+         || !maxParticipants
+         || !event_description
+         || !event_name )
         return res.status(400).json({msg:"Missing Data"});
     try{
-          let result= await updateEvent(_id,event_hostLName,event_hostFName,event_date,event_time,event_kosher,event_foodType,event_location,event_price,event_Participants,maxParticipants,event_warning);
+          let result= await updateEvent(_id,event_hostLName,event_hostFName,event_date,event_time,event_kosher,event_foodType,event_location,event_price,event_Participants,maxParticipants,event_warning,event_name);
           res.status(200).json({result});
     }catch(error){
           res.status(500).json(error);
@@ -239,7 +257,7 @@ export async function LogiclyDeleteEvent(req:Request,res:Response){
     if(!_id|| _id.length<24)
           return res.status(400).json({msg:"Wrong Id"});
     try{
-          let result= await deActivateEvent(_id);
+          let result= await deActiveEvent(_id);
           res.status(201).json({result});
     }catch(error){
           res.status(500).json(error);

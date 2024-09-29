@@ -69,7 +69,7 @@ export async function insertEvent(event:Eventim):Promise<any>{
     }
 }
 
-export async function updateDocEvent(event:Eventim){
+export async function updateDocEvent(event:Eventim){//
     let mongo= new MongoClient(EventDB.connection_string);
     try{
         await mongo.connect();
