@@ -10,7 +10,7 @@ export async function getAll(req:Request,res:Response) {//
               if(events?.length==0)
                  res.status(200).json({msg:"No Events Found!",events});
               else  
-                res.status(200).json(events);
+                res.status(200).json({events});
     
     }catch(error){
               res.status(500).json(error);
@@ -216,7 +216,7 @@ export async function EditEvent(req:Request,res:Response){//
          || !event_name )
         return res.status(400).json({msg:"Missing Data"});
     try{
-          let result= await updateEvent(_id,event_hostLName,event_hostFName,event_date,event_time,event_kosher,event_foodType,event_location,event_price,event_Participants,maxParticipants,event_warning,event_name);
+          let result= await updateEvent(_id,event_hostLName,event_hostFName,event_date,event_time,event_kosher,event_foodType,event_location,event_price,event_Participants,maxParticipants,event_warning,event_name,event_description);
           res.status(200).json({result});
     }catch(error){
           res.status(500).json(error);
@@ -267,7 +267,4 @@ export async function LogiclyDeleteEvent(req:Request,res:Response){
 
 
 
-function updateDocUser(user: any) {
-      throw new Error("Function not implemented.");
-}
 

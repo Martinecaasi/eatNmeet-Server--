@@ -14,7 +14,7 @@ export const UsersDB={
           }
 }
 
-export async function findUsers(query={},projection={}):Promise<any> {
+export async function findUsers(query = {}, projection = {}, p0?: { new: boolean; }):Promise<any> {
 
     let mongo= new MongoClient(UsersDB.connection_string);
     try{

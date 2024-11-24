@@ -4,21 +4,44 @@ import {User} from "../users/users.type";
 import {getEventById,getAll as getAllEvents,AddNewEvent,EditEvent, PhysicallyDeleteEvent, LogiclyDeleteEvent} from "../event/event.controller";
 import { EditUser, LogiclyDeleteUser, PhysicallyDeleteUser, UserRegister,getUserById,getAll as getAllUsers } from "../users/users.controller";
 import {AdminLogin as adminLogin} from "./admin.model";
-export async function AdminLogin(req:Request,res:Response)
-{
-    let{user_email,user_password}=req.body;
-    if(!user_email || !user_password)
-              return res.status(400).json({msg:"Invalid email or password"});
-    try{
-              let admin=await adminLogin(user_email,user_password);
-              if(admin===null)
-                        res.status(200).json({msg:"User Not Found!"});
-              else
-                        res.status(200).json({msg:"User Found!",admin});
-    }catch(error){
-              res.status(500).json(error);
+import { findUsersAdmin } from "./admin.db";
+
+export async function AdminLogin(req: Request, res: Response) {
+    const { user_email, user_password } = req.body;
+
+    if (!user_email || !user_password) {
+        return res.status(400).json({ msg: "Invalid email or password" });
+    }
+
+    try {
+        // חיפוש המשתמש במסד הנתונים
+        const user = await findUsersAdmin({ user_email, user_password });
+
+        // בדיקה אם המשתמש נמצא
+        if (!user) {  // משתמשים במשתנה `user` ולא בטיפוס `User`
+            return res.status(404).json({ msg: "User Not Found!" });
+        }
+
+        // בדיקה אם המשתמש הוא מנהל
+        if (user_email === "Admin1@gmail.com" && user_password === "Admin1") {
+            return res.status(200).json({
+                msg: "Admin Found!",
+                admin: {
+                    email: user_email,
+                    password: user_password,
+                },
+            });
+        }
+
+        // אם המשתמש אינו מנהל
+        return res.status(403).json({ msg: "You are not an admin!" });
+    } catch (error) {
+        console.error("Error during admin login:", error);
+        return res.status(500).json({ msg: "Server error. Please try again later." });
     }
 }
+
+
 export async function getUserByIdAdmin(req:Request,res:Response){
     getUserById(req,res);
 }

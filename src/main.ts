@@ -7,7 +7,6 @@ import cors from 'cors';
 
 
 
-
 //config
 //process.env.PORT --> the live server port
 const PORT = process.env.PORT || 9876; 
@@ -16,8 +15,8 @@ const PORT = process.env.PORT || 9876;
 const server = express();
 
 //config JSON support
-server.use(express.json());
 server.use(cors());
+server.use(express.json());
 
 //using routes
 server.use('/api/Users', UserRouter);
@@ -26,7 +25,6 @@ server.use('/api/Events',EventRouter)
 
 //run the server
 server.listen(PORT, () => console.log(`[Server] http://localhost:${PORT}`));
-
 
 
 

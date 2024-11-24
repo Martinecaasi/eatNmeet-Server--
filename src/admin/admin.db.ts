@@ -46,7 +46,7 @@ export async function deActivateEventAdmin (_id:string){
   export async function checkIfDocumnetExistsEventsAdmin(query={}){
       checkIfDocumnetExistsEvents(query);
   }
-  export async function findUsersAdmin(query={},projection={}){
+  export async function findUsersAdmin(query={},projection={}):Promise<any>{
     findUsers(query,projection);
 }
 export async function findAllEventsAdmin(query={},projection={}){

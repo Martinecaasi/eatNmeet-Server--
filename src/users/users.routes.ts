@@ -1,3 +1,4 @@
+
 import { Router } from "express";
 import { EditUser, getAll, getUserById, LogiclyDeleteUser, PhysicallyDeleteUser, UserLogin, UserRegister } from "./users.controller";
 
@@ -12,3 +13,5 @@ UserRouter.delete('/Logic/delete/:_id',LogiclyDeleteUser);
 UserRouter.delete('/Physic/delete/:_id',PhysicallyDeleteUser);
 
 export default UserRouter;
+
+
