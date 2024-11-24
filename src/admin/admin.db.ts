@@ -11,7 +11,7 @@ export const AdminDB={
     collection: "admin",
 
           constructor(){
-                    this.connection_string=process.env.CONNCTION_STRING as string;
+                    this.connection_string=process.env.CONNECTION_STRING as string;
                     this.db_name=process.env.DB_NAME as string;
                     // this.client=new MongoClient(this.connection_string);
           }
