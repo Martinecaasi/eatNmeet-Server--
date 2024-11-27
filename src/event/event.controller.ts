@@ -170,17 +170,30 @@ export async function AddNewEvent(req:Request,res:Response){//
             res.status(500).json(error);
         }
 }
-export async function AddNewParticipant(req:Request,res:Response){//
+export async function AddNewParticipant(req:Request,res:Response){
    let{_id}=req.params;
    let {_id:event_userId}=req.body;
+   if (!_id || !event_userId) {
+    return res.status(400).json({
+      success: false,
+      message: "Invalid input: missing event ID or user ID",
+    });
+  }
+  console.log('event_userId', event_userId);
    try{
     console.log('event_userId',event_userId);
          let result= await AddParticipant(_id,event_userId);
-         res.status(200).json({result});
-   }   
+         return res.status(200).json({
+             success: true,
+             message: 'Participant added successfully', 
+             result
+             });
+        }   
    catch(error){
-         res.status(500).json(error);
-   }
+    console.error('Error adding participant:', error);
+    return res.status(500).json({
+         success: false,
+         message: 'Error adding participant', error });   }
 }
 
 export async function EditEvent(req:Request,res:Response){//
@@ -223,22 +236,35 @@ export async function EditEvent(req:Request,res:Response){//
     }
 
 }
-export async function RemoveParticipant(req:Request,res:Response){
-    let { _id: eventId } = req.params
-    let {_id:userId}=req.body;
-    if(!eventId|| eventId.length<24)
-        return res.status(400).json({msg:"Wrong Id"});
-    if(!userId|| userId.length<24){
-        return res.status(400).json({msg:"Missing Data"});
+export async function RemoveParticipant(req: Request, res: Response) {
+    let { _id: eventId } = req.params;
+    let { _id: userId } = req.body;
+  
+    console.log("Incoming request to remove participant:");
+    console.log("Event ID:", eventId, "User ID:", userId);
+  
+    if (!eventId || eventId.length < 24) {
+      console.error("Invalid Event ID");
+      return res.status(400).json({ msg: "Wrong event ID" });
     }
-    try{
-          let result= await RemoveParticipantFromEvent(eventId,userId);
-          console.log('result',result);
-          res.status(200).json({result});
-    }catch(error){
-          res.status(500).json(error);
+  
+    if (!userId || userId.length < 24) {
+      console.error("Invalid User ID");
+      return res.status(400).json({ msg: "Missing or invalid user ID" });
     }
-}
+  
+    try {
+      const result = await RemoveParticipantFromEvent(eventId, userId);
+      console.log("Removal result:", result);
+      res.status(200).json({ result });
+    } catch (error) {
+      console.error("Error while removing participant:", error);
+      res.status(500).json({ msg: "Error while removing participant", error: error });
+    }
+  }
+  
+  
+  
 
 export async function PhysicallyDeleteEvent(req:Request,res:Response){
     let{_id}=req.params;

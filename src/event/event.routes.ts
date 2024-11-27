@@ -12,7 +12,9 @@ EventRouter.post('/AddEvent',AddNewEvent);
 EventRouter.post('/SearchEvent',SearchEvent);
 EventRouter.post('/NextWeekEvents',getEventsNextWeek);
 EventRouter.put('/EditEvent/:_id',EditEvent);
+EventRouter.put('/RemoveParticipantFromEvent/:_id',RemoveParticipant);
 EventRouter.delete('/Logic/delete/:_id',LogiclyDeleteEvent);
 EventRouter.delete('/Physic/delete/:_id',PhysicallyDeleteEvent);
+
 
 export default EventRouter;

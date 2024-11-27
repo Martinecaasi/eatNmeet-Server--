@@ -56,7 +56,7 @@ export async function UserLogin(req:Request,res:Response)
 
 export async function UserRegister(req:Request,res:Response){
           let{user_id,user_lastName,user_firstName,user_email,user_password,user_birthdate,user_image,user_phoneNumber,user_allergies,user_kosher,user_address}=req.body;
-          if(!user_id || !user_lastName || !user_firstName || !user_email || !user_password || !user_birthdate || !user_image || !user_phoneNumber || !user_allergies || !user_kosher || !user_address)
+          if(!user_id || !user_lastName || !user_firstName || !user_email || !user_password || !user_birthdate || !user_image || !user_phoneNumber  || !user_address)
                     return res.status(400).json({msg:"Missing Data"});
                   
           try{

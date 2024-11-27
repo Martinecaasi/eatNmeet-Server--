@@ -98,6 +98,23 @@ export async function deActivateEvent(id:string){
         mongo.close();
     }
 }
+// export async function addEventDescriptionToAll(description: string): Promise<void> {
+//     let mongo = new MongoClient(EventDB.connection_string);
+//     try {
+//         await mongo.connect();
+//         await mongo.db(EventDB.db_name).collection(EventDB.collection).updateMany(
+//             { event_description: { $exists: false } }, // רק מסמכים ללא התכונה
+//             { $set: { event_description: description } } // ערך ברירת מחדל או הערך שאתה מעוניין להוסיף
+//         );
+//         console.log("Added 'event_description' to all documents where it was missing.");
+//     } catch (error) {
+//         console.error("Error adding 'event_description' to documents:", error);
+//         throw error;
+//     } finally {
+//         await mongo.close();
+//     }
+// }
+
 
 export async function deleteEvent(id:string){
     let mongo= new MongoClient(EventDB.connection_string);

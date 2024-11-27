@@ -122,40 +122,53 @@ export async function addEvent(event:Eventim) {
         throw error;
     }
 }
-export async function AddParticipant(_id:string,event_userId:string) {
-    try{
-        let query={_id:new ObjectId(_id)};
-        let events=await findAllEvents(query);
-        if(events.length<1){
-          throw new Error("event not found!");
-        }
-        let event=events[0] as Eventim;
-        if (!event.event_Participants) {
-            event.event_Participants = [];
-        }   
-        console.log("Before adding user:", event.event_Participants);    
-        if(event.maxParticipants<=event.event_Participants.length){
-          return new Error("event is full!");
-        }
-        console.log("event not full");
-        let user= await findUserById(event_userId);
-        if(!user){
-          throw new Error("user not found!");
-        }
-        console.log("user found");       
-        let isIn = event.event_Participants.filter((participant) => participant._id?.toString() === event_userId.toString());
-        if(isIn.length>0){
-          console.log("isIn",isIn);
-          return new Error("user is already in the event!");
-        }
-        console.log("isIn",isIn);
-        event.event_Participants.push(user);
-        console.log("After adding user:", event.event_Participants);
-        return await updateDocEvent(event);
-    }catch(error){
-        throw error;
+export async function AddParticipant(_id: string, event_userId: string) {
+    try {
+      let query = { _id: new ObjectId(_id) };
+      let events = await findAllEvents(query);
+  
+      if (events.length < 1) {
+        throw new Error("Event not found!");
+      }
+  
+      let event = events[0] as Eventim;
+  
+      if (!event.event_Participants) {
+        event.event_Participants = [];
+      }
+  
+      console.log("Before adding user:", event.event_Participants);
+  
+      if (event.maxParticipants <= event.event_Participants.length) {
+        throw new Error("Event is full!");
+      }
+  
+      let user = await findUserById(event_userId);
+  
+      if (!user) {
+        throw new Error("User not found!");
+      }
+  
+      let isIn = event.event_Participants.some(
+        (participant) => participant._id?.toString() === event_userId.toString()
+      );
+  
+      if (isIn) {
+        console.log("User is already in the event:", event.event_Participants);
+        throw new Error("User is already in the event!");
+      }
+  
+      event.event_Participants.push(user);
+  
+      console.log("After adding user:", event.event_Participants);
+  
+      return await updateDocEvent(event);
+    } catch (error) {
+      console.error("Error adding participant:", error);
+      throw error; // זריקת השגיאה
     }
-}
+  }
+  
 
 export async function updateEvent(_id: string, event_userId: string, event_hostLName: string, event_hostFName: string, event_date: Date, event_time: string, event_kosher: boolean, event_foodType: string, event_location: Address, event_price: number, event_Participants: User[], maxParticipants: number, event_warning?: string, event_description?: any) {//
     try{
@@ -167,7 +180,7 @@ export async function updateEvent(_id: string, event_userId: string, event_hostL
         throw error;
     }
 }
-export async function RemoveParticipantFromEvent(eventId: string, userId: string) {//
+export async function RemoveParticipantFromEvent(eventId: string, userId: string) {
     let query={_id:new ObjectId(eventId)};
     try{
         let events=await findAllEvents(query);
