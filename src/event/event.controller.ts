@@ -46,7 +46,7 @@ export async function getEventsForUser(req: Request, res: Response) {//
               });
           });  
           if (userEvents.length === 0) {
-              return res.status(200).json({ msg: "No Events Found for this user!" });
+              return res.status(200).json([]);
           }  
           return res.status(200).json(userEvents);
       } catch (error) {
@@ -239,29 +239,33 @@ export async function EditEvent(req:Request,res:Response){//
 export async function RemoveParticipant(req: Request, res: Response) {
     let { _id: eventId } = req.params;
     let { _id: userId } = req.body;
-  
+
     console.log("Incoming request to remove participant:");
     console.log("Event ID:", eventId, "User ID:", userId);
-  
+
     if (!eventId || eventId.length < 24) {
-      console.error("Invalid Event ID");
-      return res.status(400).json({ msg: "Wrong event ID" });
+        return res.status(400).json({ success: false, msg: "Invalid Event ID" });
     }
-  
+
     if (!userId || userId.length < 24) {
-      console.error("Invalid User ID");
-      return res.status(400).json({ msg: "Missing or invalid user ID" });
+        return res.status(400).json({ success: false, msg: "Missing or invalid User ID" });
     }
-  
+
     try {
-      const result = await RemoveParticipantFromEvent(eventId, userId);
-      console.log("Removal result:", result);
-      res.status(200).json({ result });
+        const result = await RemoveParticipantFromEvent(eventId, userId);
+
+        if (!result.success) {
+            return res.status(400).json(result); // שגיאה מותאמת
+        }
+
+        console.log("Removal result:", result);
+        res.status(200).json(result);
     } catch (error) {
-      console.error("Error while removing participant:", error);
-      res.status(500).json({ msg: "Error while removing participant", error: error });
+        console.error("Error while removing participant:", error);
+        res.status(500).json({ success: false, msg: "Internal server error", error: error });
     }
-  }
+}
+
   
   
   

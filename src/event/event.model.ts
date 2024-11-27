@@ -181,25 +181,39 @@ export async function updateEvent(_id: string, event_userId: string, event_hostL
     }
 }
 export async function RemoveParticipantFromEvent(eventId: string, userId: string) {
-    let query={_id:new ObjectId(eventId)};
-    try{
-        let events=await findAllEvents(query);
-        if(events.length<1){
-          throw new Error("event not found!");
+    let query = { _id: new ObjectId(eventId) };
+    try {
+        let events = await findAllEvents(query);
+        if (events.length < 1) {
+            throw new Error("Event not found");
         }
 
-        let event=events[0] as Eventim;
-        if (!event.event_Participants) {
-            event.event_Participants = [];
-            return ('event has no participants');
+        let event = events[0] as Eventim;
+        if (!event.event_Participants || event.event_Participants.length === 0) {
+            return { success: false, msg: "Event has no participants" };
         }
 
-        event.event_Participants = event.event_Participants.filter((participant) => participant._id?.toString() !== userId);
-        return await updateDocEvent(event);
-    }catch(error){
+        const initialLength = event.event_Participants.length;
+
+        // Remove the participant
+        event.event_Participants = event.event_Participants.filter(
+            (participant) => participant._id?.toString() !== userId
+        );
+
+        if (event.event_Participants.length === initialLength) {
+            return { success: false, msg: "User is not a participant in the event" };
+        }
+
+        // Update the event
+        await updateDocEvent(event);
+
+        return { success: true, msg: "User removed successfully", event };
+    } catch (error) {
+        console.error("Error in RemoveParticipantFromEvent:", error);
         throw error;
     }
 }
+
 export async function deActiveEvent(_id:string) {
     try{
         return await deActivateEvent(_id);
