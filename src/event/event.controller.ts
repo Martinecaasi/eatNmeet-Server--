@@ -56,17 +56,21 @@ export async function getEventsForUser(req: Request, res: Response) {//
   
   
    
-export async function SearchEvent(req:Request,res:Response) {
-      try{
-            let events=await SearchEventByFilter(req.body);
-            if(events?.length==0)
-                  res.status(200).json({msg:"No Events Found That Match Your Search",events});
-               else  
-                 res.status(200).json(events);
-      }catch(error){
-            res.status(500).json(error);
-      }      
-}
+  export async function SearchEvent(req: Request, res: Response) {
+    console.log("Filters received by server:", req.body); // בדיקת הפילטרים שהתקבלו
+    try {
+      let events = await SearchEventByFilter(req.body);
+      console.log("Events found:", events); // בדיקת האירועים שנמצאו
+      if (!events || events.length === 0) {
+        return res.status(200).json({ msg: "No Events Found That Match Your Search", events: [] });
+      }
+      res.status(200).json({ events });
+    } catch (error) {
+      console.error("Error in SearchEvent:", error);
+      res.status(500).json({ msg: "Error searching events", error });
+    }
+  }
+  
 export async function getEventsNextWeek(req: Request, res: Response) {//
       const today = new Date(); 
       const nextWeek = new Date();    
