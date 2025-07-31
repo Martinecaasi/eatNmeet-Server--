@@ -274,17 +274,21 @@ export async function RemoveParticipant(req: Request, res: Response) {
   
   
 
-export async function PhysicallyDeleteEvent(req:Request,res:Response){
-    let{_id}=req.params;
-    if(!_id|| _id.length<24)
-          return res.status(400).json({msg:"Wrong Id"});
-    try{
-          let result= await deleteEvent(_id);
-          res.status(201).json({result});
-    }catch(error){
-          res.status(500).json(error);
+export async function PhysicallyDeleteEvent(req: Request, res: Response) {
+    const { id } = req.params; // Updated to 'id'
+    if (!id || id.length < 24) return res.status(400).json({ msg: "Wrong ID" });
+    try {
+        const result = await deleteEvent(id);
+        if (result.deletedCount === 0) {
+            return res.status(404).json({ msg: "Event not found" });
+        }
+        res.status(200).json({ msg: "Event deleted successfully", result });
+    } catch (error) {
+        console.error("Error deleting event:", error);
+        res.status(500).json({ error: "Internal Server Error" });
     }
 }
+
 
 export async function LogiclyDeleteEvent(req:Request,res:Response){
     let{_id}=req.params;

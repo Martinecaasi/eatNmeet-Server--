@@ -12,7 +12,7 @@ export type User={
       user_image:string;
       user_phoneNumber:string;
       user_allergies:string;
-      user_kosher:boolean;
+      user_kosher:string;
       user_about?:string;
 }
 

@@ -64,7 +64,7 @@ export async function registerUser(user:User){
   }
 }
 
-export async function updateUser(_id:string,user_id:number,user_lastName:string,user_firstName:string,user_address:Address,user_email:string,user_password:string,user_birthdate:Date,user_image:string,user_phoneNumber:string,user_allergies:string,user_kosher:boolean,user_about?:string) {
+export async function updateUser(_id:string,user_id:number,user_lastName:string,user_firstName:string,user_address:Address,user_email:string,user_password:string,user_birthdate:Date,user_image:string,user_phoneNumber:string,user_allergies:string,user_kosher:string,user_about?:string) {
   try{
     let user:User={
       _id: new ObjectId(_id), user_id, user_lastName, user_firstName, user_address, user_email, user_password, user_birthdate, user_image, user_phoneNumber, user_allergies, user_kosher,user_about

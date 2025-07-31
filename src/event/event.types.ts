@@ -10,7 +10,7 @@ export type Eventim = {
           event_hostFName: string,
           event_date: Date,
           event_time: string,
-          event_kosher: boolean,
+          event_kosher: string,
           event_foodType: string,
           event_location: Address,
           event_price: number,
